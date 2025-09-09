@@ -9,79 +9,120 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+        /* A modern, dynamic background for the body */
         body {
             font-family: 'Poppins', sans-serif;
-            background: #0f0c29;
-            background: -webkit-linear-gradient(to right, #24243e, #302b63, #0f0c29);
-            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            background-color: #1a202c;
+            background-image:
+                radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 0.3) 0px, transparent 50%),
+                radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 0.3) 0px, transparent 50%),
+                radial-gradient(at 52% 99%, hsla(355, 98%, 76%, 0.3) 0px, transparent 50%),
+                radial-gradient(at 10% 29%, hsla(256, 96%, 68%, 0.3) 0px, transparent 50%),
+                radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 0.3) 0px, transparent 50%),
+                radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 0.3) 0px, transparent 50%),
+                radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 0.3) 0px, transparent 50%);
             color: #e0e0e0;
         }
 
-        .container-main {
-            max-width: 800px;
-            margin: auto;
-            padding: 20px;
-        }
-
+        /* Enhanced glassmorphism card with a subtle gradient border */
         .card {
-            background-color: rgba(0, 0, 0, 0.3);
+            background-color: rgba(26, 32, 44, 0.75);
             border-radius: 1.5rem;
             padding: 2rem;
+            border: 1px solid transparent;
+            background-clip: padding-box;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
-        
-        .btn-primary {
-            background: linear-gradient(90deg, #89f7fe 0%, #66a6ff 100%);
-            color: #1a202c;
-            font-weight: 600;
-            border-radius: 0.75rem;
-            padding: 0.75rem 1.5rem;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px 0 rgba(116, 164, 255, 0.5);
-            border: none;
-            cursor: pointer;
-        }
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px 0 rgba(116, 164, 255, 0.75);
+            position: relative; /* Added for positioning the back button */
         }
 
+        /* Base class for all buttons */
+        .btn {
+            border-radius: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        /* A more vibrant primary button style */
+        .btn-primary {
+            background: linear-gradient(90deg, #5773ff 0%, #35a2fd 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 15px 0 rgba(87, 115, 255, 0.5);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px 0 rgba(87, 115, 255, 0.6);
+        }
+        
+        .btn-primary:disabled {
+            background: #4a5568;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Secondary button for choices like domain and difficulty */
         .btn-secondary {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #fff;
         }
+
         .btn-secondary:hover {
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #66a6ff;
+        }
+        
+        /* A clear selected state for the secondary buttons */
+        .btn-selected {
+            background-color: rgba(87, 115, 255, 0.5) !important;
+            border-color: #5773ff !important;
+            box-shadow: 0 0 15px rgba(87, 115, 255, 0.5);
         }
 
+        /* Option buttons for answers */
         .option {
             background-color: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.2);
             border-radius: 0.75rem;
             padding: 1rem;
             cursor: pointer;
             transition: all 0.2s ease-in-out;
             margin-bottom: 1rem;
         }
+
         .option:hover {
-            background-color: rgba(102, 166, 255, 0.3);
+            background-color: rgba(102, 166, 255, 0.2);
             border-color: #66a6ff;
         }
+        
+        /* Styles for correct and wrong answer states */
         .option.correct {
-            background: linear-gradient(90deg, #11998e, #38ef7d);
+            background: rgba(17, 153, 142, 0.5);
             border-color: #38ef7d;
-            animation: pulse-green 0.8s infinite;
+            color: #fff;
+            animation: pulse-green 0.8s 2;
         }
+
         .option.wrong {
-            background: linear-gradient(90deg, #cb2d3e, #ef473a);
+            background: rgba(203, 45, 62, 0.5);
             border-color: #ef473a;
+            color: #fff;
             animation: shake 0.5s;
         }
 
+        /* Feedback modal for explanations */
         .feedback-modal {
             position: fixed;
             top: 0;
@@ -97,39 +138,46 @@
             visibility: hidden;
             transition: opacity 0.3s, visibility 0.3s;
         }
+
         .feedback-modal.show {
             opacity: 1;
             visibility: visible;
         }
+
         .feedback-content {
             transform: scale(0.7);
             transition: transform 0.3s;
         }
+
         .feedback-modal.show .feedback-content {
             transform: scale(1);
         }
 
-        .cracked-overlay {
+        /* Confetti container for celebratory effect */
+        #confetti-container {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGtxMTJocm5zZGdqenNpaTNsdjNkbWd5cTljazFudmF6bnd3a2YwcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MhHziT1812gFe/giphy.gif');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            z-index: 999;
             pointer-events: none;
-            opacity: 0;
-            animation: fade-in-out 1.5s ease-in-out;
+            z-index: 999;
+            overflow: hidden;
         }
 
-        @keyframes fade-in-out {
-            0% { opacity: 0; }
-            25% { opacity: 1; }
-            75% { opacity: 1; }
-            100% { opacity: 0; }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+            animation: confetti-fall 3s ease-in-out forwards;
+        }
+        
+        /* Keyframe animations */
+        @keyframes confetti-fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
         }
 
         @keyframes shake {
@@ -144,41 +192,44 @@
             100% { box-shadow: 0 0 0 0 rgba(56, 239, 125, 0); }
         }
 
-        /* Hide scrollbar */
+        /* Hide scrollbar for a cleaner look */
         ::-webkit-scrollbar {
             width: 0px;
             background: transparent;
         }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center">
+<body class="min-h-screen flex items-center justify-center p-4">
 
-    <div id="cracked-effect" class="cracked-overlay hidden"></div>
+    <div id="confetti-container"></div>
 
-    <div class="container-main text-center">
+    <div class="container-main text-center w-full max-w-2xl">
 
         <!-- Language Selection Screen -->
         <div id="language-screen" class="card">
             <h1 class="text-4xl font-bold mb-2">Welcome!</h1>
-            <p class="text-xl mb-8">Please Select Your Language</p>
+            <p class="text-xl mb-8 text-gray-300">Please Select Your Language</p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <button onclick="setLanguage('en')" class="btn-primary">English</button>
-                <button onclick="setLanguage('hi')" class="btn-primary">हिन्दी</button>
-                <button onclick="setLanguage('or')" class="btn-primary">ଓଡ଼ିଆ</button>
+                <button onclick="setLanguage('en')" class="btn btn-primary">English</button>
+                <button onclick="setLanguage('hi')" class="btn btn-primary">हिन्दी</button>
+                <button onclick="setLanguage('or')" class="btn btn-primary">ଓଡ଼ିଆ</button>
             </div>
         </div>
 
         <!-- Main Menu Screen -->
         <div id="main-menu-screen" class="card hidden">
+            <button onclick="goBackToLanguageSelect()" title="Go Back" class="absolute top-4 left-4 p-2 rounded-full text-gray-300 hover:bg-white/10 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </button>
             <h1 id="main-menu-title" class="text-4xl font-bold mb-4">Science Quest</h1>
-            <p id="main-menu-subtitle" class="text-xl mb-8">Choose your domain and difficulty</p>
+            <p id="main-menu-subtitle" class="text-xl mb-8 text-gray-300">Choose your domain and difficulty</p>
             
             <!-- Domain Selection -->
             <div class="mb-8">
                 <h2 id="domain-title" class="text-2xl font-semibold mb-4">Select Domain</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <button id="physics-btn" onclick="selectDomain('physics')" class="p-6 rounded-xl text-lg font-semibold transition-all duration-300 btn-secondary">Physics (Electrostatics)</button>
-                    <button id="chemistry-btn" onclick="selectDomain('chemistry')" class="p-6 rounded-xl text-lg font-semibold transition-all duration-300 btn-secondary">Chemistry (Electrochemistry)</button>
+                    <button id="physics-btn" onclick="selectDomain('physics')" class="btn btn-secondary text-lg">Physics (Electrostatics)</button>
+                    <button id="chemistry-btn" onclick="selectDomain('chemistry')" class="btn btn-secondary text-lg">Chemistry (Electrochemistry)</button>
                 </div>
             </div>
 
@@ -186,34 +237,37 @@
             <div>
                 <h2 id="difficulty-title" class="text-2xl font-semibold mb-4">Select Difficulty</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <button id="easy-btn" onclick="selectDifficulty('easy')" class="p-4 rounded-xl text-lg font-semibold transition-all duration-300 btn-secondary">Easy</button>
-                    <button id="medium-btn" onclick="selectDifficulty('medium')" class="p-4 rounded-xl text-lg font-semibold transition-all duration-300 btn-secondary">Medium</button>
-                    <button id="hard-btn" onclick="selectDifficulty('hard')" class="p-4 rounded-xl text-lg font-semibold transition-all duration-300 btn-secondary">Hard</button>
+                    <button id="easy-btn" onclick="selectDifficulty('easy')" class="btn btn-secondary text-lg">Easy</button>
+                    <button id="medium-btn" onclick="selectDifficulty('medium')" class="btn btn-secondary text-lg">Medium</button>
+                    <button id="hard-btn" onclick="selectDifficulty('hard')" class="btn btn-secondary text-lg">Hard</button>
                 </div>
             </div>
 
-            <button id="start-quiz-btn" onclick="startQuiz()" class="btn-primary mt-12 w-full md:w-auto opacity-50 cursor-not-allowed" disabled>Start Quiz</button>
+            <button id="start-quiz-btn" onclick="startQuiz()" class="btn btn-primary mt-12 w-full md:w-auto" disabled>Start Quiz</button>
         </div>
 
         <!-- Quiz Screen -->
         <div id="quiz-screen" class="card hidden">
-            <div class="flex justify-between items-center mb-6">
+             <button onclick="returnToMenu()" title="Return to Menu" class="absolute top-4 left-4 p-2 rounded-full text-gray-300 hover:bg-white/10 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </button>
+            <div class="flex justify-between items-center mb-6 pt-8 sm:pt-0">
                 <p id="question-counter" class="text-lg font-semibold">Question 1/8</p>
                 <p id="score-counter" class="text-lg font-semibold">Score: 0</p>
             </div>
-            <div class="h-1 bg-gray-700 rounded-full mb-6">
-                <div id="progress-bar" class="h-1 bg-blue-400 rounded-full" style="width: 12.5%;"></div>
+            <div class="h-2 bg-gray-700 rounded-full mb-6">
+                <div id="progress-bar" class="h-2 bg-blue-400 rounded-full transition-all duration-300"></div>
             </div>
-            <h2 id="question-text" class="text-2xl font-semibold mb-8 min-h-[100px]"></h2>
+            <h2 id="question-text" class="text-2xl font-semibold mb-8 min-h-[100px] flex items-center justify-center"></h2>
             <div id="options-container"></div>
         </div>
         
         <!-- Score Screen -->
         <div id="score-screen" class="card hidden">
             <h2 id="score-title" class="text-4xl font-bold mb-4">Quiz Complete!</h2>
-            <p id="final-score-text" class="text-2xl mb-8">Your final score is:</p>
-            <p id="final-score" class="text-8xl font-bold mb-12 text-blue-300">0</p>
-            <button id="restart-btn" onclick="restartQuiz()" class="btn-primary">Play Again</button>
+            <p id="final-score-text" class="text-2xl mb-8 text-gray-300">Your final score is:</p>
+            <p id="final-score" class="text-8xl font-bold mb-12 text-blue-300">0 / 8</p>
+            <button id="restart-btn" onclick="returnToMenu()" class="btn btn-primary">Play Again</button>
         </div>
 
     </div>
@@ -222,8 +276,8 @@
     <div id="feedback-modal" class="feedback-modal">
         <div id="feedback-content" class="feedback-content card text-center w-11/12 max-w-md">
             <h2 id="feedback-title" class="text-3xl font-bold mb-4"></h2>
-            <p id="feedback-explanation" class="text-lg mb-6"></p>
-            <button id="next-question-btn" onclick="nextQuestion()" class="btn-primary">Next Question</button>
+            <div id="feedback-explanation" class="text-lg mb-6"></div>
+            <button id="next-question-btn" onclick="nextQuestion()" class="btn btn-primary">Next Question</button>
         </div>
     </div>
 
@@ -235,7 +289,6 @@
         const scoreScreen = document.getElementById('score-screen');
         const startQuizBtn = document.getElementById('start-quiz-btn');
         const feedbackModal = document.getElementById('feedback-modal');
-        const crackedEffect = document.getElementById('cracked-effect');
 
         // Game State
         let currentLanguage = 'en';
@@ -247,125 +300,62 @@
 
         // UI Strings for Localization
         const uiStrings = {
-            en: {
-                mainMenuTitle: 'Science Quest',
-                mainMenuSubtitle: 'Choose your domain and difficulty',
-                domainTitle: 'Select Domain',
-                physicsBtn: 'Physics (Electrostatics)',
-                chemistryBtn: 'Chemistry (Electrochemistry)',
-                difficultyTitle: 'Select Difficulty',
-                easyBtn: 'Easy',
-                mediumBtn: 'Medium',
-                hardBtn: 'Hard',
-                startQuizBtn: 'Start Quiz',
-                questionCounter: 'Question',
-                scoreCounter: 'Score:',
-                scoreTitle: 'Quiz Complete!',
-                finalScoreText: 'Your final score is:',
-                restartBtn: 'Play Again',
-                correctTitle: 'Powerful!',
-                wrongTitle: 'Oops!',
-                explanationHeader: 'Correct Answer & Explanation:',
-                nextQuestionBtn: 'Next Question',
-                finishQuizBtn: 'Finish Quiz'
-            },
-            hi: {
-                mainMenuTitle: 'विज्ञान क्वेस्ट',
-                mainMenuSubtitle: 'अपना डोमेन और कठिनाई चुनें',
-                domainTitle: 'डोमेन चुनें',
-                physicsBtn: 'भौतिकी (इलेक्ट्रोस्टैटिक्स)',
-                chemistryBtn: 'रसायन विज्ञान (इलेक्ट्रोकैमिस्ट्री)',
-                difficultyTitle: 'कठिनाई चुनें',
-                easyBtn: 'आसान',
-                mediumBtn: 'मध्यम',
-                hardBtn: 'कठिन',
-                startQuizBtn: 'क्विज़ शुरू करें',
-                questionCounter: 'प्रश्न',
-                scoreCounter: 'स्कोर:',
-                scoreTitle: 'क्विज़ पूरा हुआ!',
-                finalScoreText: 'आपका अंतिम स्कोर है:',
-                restartBtn: 'फिर से खेलें',
-                correctTitle: 'बहुत बढ़िया!',
-                wrongTitle: 'ओह!',
-                explanationHeader: 'सही उत्तर और स्पष्टीकरण:',
-                nextQuestionBtn: 'अगला प्रश्न',
-                finishQuizBtn: 'क्विज़ समाप्त करें'
-            },
-            or: {
-                mainMenuTitle: 'ବିଜ୍ଞାନ କୁଇଜ୍',
-                mainMenuSubtitle: 'ଆପଣଙ୍କର ଡୋମେନ୍ ଏବଂ କଠିନତା ବାଛନ୍ତୁ',
-                domainTitle: 'ଡୋମେନ୍ ବାଛନ୍ତୁ',
-                physicsBtn: 'ପଦାର୍ଥ ବିଜ୍ଞାନ (ଇଲେକ୍ଟ୍ରୋଷ୍ଟାଟିକ୍ସ)',
-                chemistryBtn: 'ରସାୟନ ବିଜ୍ଞାନ (ଇଲେକ୍ଟ୍ରୋକେମିଷ୍ଟ୍ରି)',
-                difficultyTitle: 'କଠିନତା ବାଛନ୍ତୁ',
-                easyBtn: 'ସହଜ',
-                mediumBtn: 'ମଧ୍ୟମ',
-                hardBtn: 'କଠିନ',
-                startQuizBtn: 'କୁଇଜ୍ ଆରମ୍ଭ କରନ୍ତୁ',
-                questionCounter: 'ପ୍ରଶ୍ନ',
-                scoreCounter: 'ସ୍କୋର:',
-                scoreTitle: 'କୁଇଜ୍ ସମାପ୍ତ!',
-                finalScoreText: 'ଆପଣଙ୍କର ଅନ୍ତିମ ସ୍କୋର:',
-                restartBtn: 'ପୁଣି ଖେଳନ୍ତୁ',
-                correctTitle: 'ଉତ୍ତମ!',
-                wrongTitle: 'ଭୁଲ୍!',
-                explanationHeader: 'ସଠିକ୍ ଉତ୍ତର ଏବଂ ବ୍ୟାଖ୍ୟା:',
-                nextQuestionBtn: 'ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ',
-                finishQuizBtn: 'କୁଇଜ୍ ସମାପ୍ତ କରନ୍ତୁ'
-            }
+            en: { mainMenuTitle: 'Science Quest', mainMenuSubtitle: 'Choose your domain and difficulty', domainTitle: 'Select Domain', physicsBtn: 'Physics (Electrostatics)', chemistryBtn: 'Chemistry (Electrochemistry)', difficultyTitle: 'Select Difficulty', easyBtn: 'Easy', mediumBtn: 'Medium', hardBtn: 'Hard', startQuizBtn: 'Start Quiz', questionCounter: 'Question', scoreCounter: 'Score:', scoreTitle: 'Quiz Complete!', finalScoreText: 'Your final score is:', restartBtn: 'Play Again', correctTitle: 'Powerful!', wrongTitle: 'Oops!', explanationHeader: 'Correct Answer & Explanation:', nextQuestionBtn: 'Next Question', finishQuizBtn: 'Finish Quiz' },
+            hi: { mainMenuTitle: 'विज्ञान क्वेस्ट', mainMenuSubtitle: 'अपना डोमेन और कठिनाई चुनें', domainTitle: 'डोमेन चुनें', physicsBtn: 'भौतिकी (इलेक्ट्रोस्टैटिक्स)', chemistryBtn: 'रसायन विज्ञान (इलेक्ट्रोकैमिस्ट्री)', difficultyTitle: 'कठिनाई चुनें', easyBtn: 'आसान', mediumBtn: 'मध्यम', hardBtn: 'कठिन', startQuizBtn: 'क्विज़ शुरू करें', questionCounter: 'प्रश्न', scoreCounter: 'स्कोर:', scoreTitle: 'क्विज़ पूरा हुआ!', finalScoreText: 'आपका अंतिम स्कोर है:', restartBtn: 'फिर से खेलें', correctTitle: 'बहुत बढ़िया!', wrongTitle: 'ओह!', explanationHeader: 'सही उत्तर और स्पष्टीकरण:', nextQuestionBtn: 'अगला प्रश्न', finishQuizBtn: 'क्विज़ समाप्त करें' },
+            or: { mainMenuTitle: 'ବିଜ୍ଞାନ କୁଇଜ୍', mainMenuSubtitle: 'ଆପଣଙ୍କର ଡୋମେନ୍ ଏବଂ କଠିନତା ବାଛନ୍ତୁ', domainTitle: 'ଡୋମେନ୍ ବାଛନ୍ତୁ', physicsBtn: 'ପଦାର୍ଥ ବିଜ୍ଞାନ (ଇଲେକ୍ଟ୍ରୋଷ୍ଟାଟିକ୍ସ)', chemistryBtn: 'ରସାୟନ ବିଜ୍ଞାନ (ଇଲେକ୍ଟ୍ରୋକେମିଷ୍ଟ୍ରି)', difficultyTitle: 'କଠିନତା ବାଛନ୍ତୁ', easyBtn: 'ସହଜ', mediumBtn: 'ମଧ୍ୟମ', hardBtn: 'କଠିନ', startQuizBtn: 'କୁଇଜ୍ ଆରମ୍ଭ କରନ୍ତୁ', questionCounter: 'ପ୍ରଶ୍ନ', scoreCounter: 'ସ୍କୋର:', scoreTitle: 'କୁଇଜ୍ ସମାପ୍ତ!', finalScoreText: 'ଆପଣଙ୍କର ଅନ୍ତିମ ସ୍କୋର:', restartBtn: 'ପୁଣି ଖେଳନ୍ତୁ', correctTitle: 'ଉତ୍ତମ!', wrongTitle: 'ଭୁଲ୍!', explanationHeader: 'ସଠିକ୍ ଉତ୍ତର ଏବଂ ବ୍ୟାଖ୍ୟା:', nextQuestionBtn: 'ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ', finishQuizBtn: 'କୁଇଜ୍ ସମାପ୍ତ କରନ୍ତୁ' }
         };
 
-        // --- Question Bank (Restructured) ---
+        // --- Question Bank ---
+        // Note: Hard questions are currently duplicates of Medium. For a full experience, these would be unique.
         const physicsMediumQuestions_en = [
-            { q: 'Two charges of 1C and 5C are placed 1m apart in air. The ratio of the forces exerted by them on each other is:', o: ['1:5', '5:1', '1:1', '1:25'], a: 2, ex: "According to Newton's third law and Coulomb's Law, the force exerted by the first charge on the second is equal in magnitude and opposite in direction to the force exerted by the second charge on the first. Therefore, the ratio is 1:1." },
-            { q: 'An electric dipole is placed in a uniform electric field. The net electric force on the dipole is:', o: ['Always zero', 'Never zero', 'Depends on the orientation', 'Depends on the dipole moment'], a: 0, ex: 'In a uniform electric field, the force on the positive charge is equal and opposite to the force on the negative charge. Thus, the net force on the dipole is always zero. However, it may experience a net torque.' },
-            { q: 'The capacitance of a parallel plate capacitor does NOT depend on:', o: ['Area of the plates', 'Distance between the plates', 'Medium between the plates', 'Material of the plates'], a: 3, ex: 'The capacitance of a parallel plate capacitor is given by C = (k * ε₀ * A) / d. It depends on the area (A), distance (d), and the dielectric medium (k), but not on the material of the plates.' },
-            { q: 'What happens to the capacitance of a capacitor when a dielectric slab is inserted between its plates?', o: ['Decreases', 'Increases', 'Remains the same', 'Becomes zero'], a: 1, ex: 'When a dielectric slab with dielectric constant K is inserted, the capacitance becomes K times the original capacitance (C\' = K * C). Since K > 1 for all dielectrics, the capacitance increases.' },
-            { q: 'Equipotential surfaces are always...', o: ['Parallel to the electric field', 'Perpendicular to the electric field', 'Spherical', 'Parallel to each other'], a: 1, ex: 'No work is done in moving a charge on an equipotential surface. This is only possible if the direction of the force (electric field) is perpendicular to the direction of motion (along the surface).' },
-            { q: 'The process of sharing charges between two conductors is called:', o: ['Induction', 'Conduction', 'Polarization', 'Dielectric breakdown'], a: 1, ex: 'Conduction is the process of transferring charge between objects by touching or connecting them. Charges flow from the object with higher potential to the one with lower potential until they are at the same potential.' },
-            { q: 'Gauss\'s law is valid for:', o: ['Any open surface', 'Any closed surface', 'Only spherical surfaces', 'Only symmetrical surfaces'], a: 1, ex: "Gauss's law states that the net electric flux through any hypothetical closed surface is equal to 1/ε₀ times the net electric charge enclosed within that closed surface. It is valid for any closed surface, regardless of its shape or size." },
-            { q: 'If the distance between two equal point charges is doubled and their individual charges are also doubled, what would happen to the force between them?', o: ['Remains unchanged', 'Becomes half', 'Doubled', 'Becomes four times'], a: 0, ex: 'Force F = k * q1 * q2 / r^2. New force F\' = k * (2q1) * (2q2) / (2r)^2 = k * 4 * q1 * q2 / (4 * r^2) = F. The force remains unchanged.' },
+             { q: 'Two charges of 1C and 5C are placed 1m apart in air. The ratio of the forces exerted by them on each other is:', o: ['1:5', '5:1', '1:1', '1:25'], a: 2, ex: "According to Newton's third law and Coulomb's Law, the force exerted by the first charge on the second is equal in magnitude and opposite in direction to the force exerted by the second charge on the first. Therefore, the ratio is 1:1." },
+             { q: 'An electric dipole is placed in a uniform electric field. The net electric force on the dipole is:', o: ['Always zero', 'Never zero', 'Depends on the orientation', 'Depends on the dipole moment'], a: 0, ex: 'In a uniform electric field, the force on the positive charge is equal and opposite to the force on the negative charge. Thus, the net force on the dipole is always zero. However, it may experience a net torque.' },
+             { q: 'The capacitance of a parallel plate capacitor does NOT depend on:', o: ['Area of the plates', 'Distance between the plates', 'Medium between the plates', 'Material of the plates'], a: 3, ex: 'The capacitance of a parallel plate capacitor is given by C = (k * ε₀ * A) / d. It depends on the area (A), distance (d), and the dielectric medium (k), but not on the material of the plates.' },
+             { q: 'What happens to the capacitance of a capacitor when a dielectric slab is inserted between its plates?', o: ['Decreases', 'Increases', 'Remains the same', 'Becomes zero'], a: 1, ex: 'When a dielectric slab with dielectric constant K is inserted, the capacitance becomes K times the original capacitance (C\' = K * C). Since K > 1 for all dielectrics, the capacitance increases.' },
+             { q: 'Equipotential surfaces are always...', o: ['Parallel to the electric field', 'Perpendicular to the electric field', 'Spherical', 'Parallel to each other'], a: 1, ex: 'No work is done in moving a charge on an equipotential surface. This is only possible if the direction of the force (electric field) is perpendicular to the direction of motion (along the surface).' },
+             { q: 'The process of sharing charges between two conductors is called:', o: ['Induction', 'Conduction', 'Polarization', 'Dielectric breakdown'], a: 1, ex: 'Conduction is the process of transferring charge between objects by touching or connecting them. Charges flow from the object with higher potential to the one with lower potential until they are at the same potential.' },
+             { q: 'Gauss\'s law is valid for:', o: ['Any open surface', 'Any closed surface', 'Only spherical surfaces', 'Only symmetrical surfaces'], a: 1, ex: "Gauss's law states that the net electric flux through any hypothetical closed surface is equal to 1/ε₀ times the net electric charge enclosed within that closed surface. It is valid for any closed surface, regardless of its shape or size." },
+             { q: 'If the distance between two equal point charges is doubled and their individual charges are also doubled, what would happen to the force between them?', o: ['Remains unchanged', 'Becomes half', 'Doubled', 'Becomes four times'], a: 0, ex: 'Force F = k * q1 * q2 / r^2. New force F\' = k * (2q1) * (2q2) / (2r)^2 = k * 4 * q1 * q2 / (4 * r^2) = F. The force remains unchanged.' },
         ];
         const physicsMediumQuestions_hi = [
-            { q: '1C और 5C के दो आवेश हवा में 1 मीटर की दूरी पर रखे गए हैं। उनके द्वारा एक-दूसरे पर लगाए गए बलों का अनुपात है:', o: ['1:5', '5:1', '1:1', '1:25'], a: 2, ex: 'न्यूटन के तीसरे नियम और कूलम्ब के नियम के अनुसार, पहले आवेश द्वारा दूसरे पर लगाया गया बल, दूसरे आवेश द्वारा पहले पर लगाए गए बल के परिमाण में बराबर और दिशा में विपरीत होता है। इसलिए, अनुपात 1:1 है।' },
-            { q: 'एक विद्युत द्विध्रुव को एक समान विद्युत क्षेत्र में रखा गया है। द्विध्रुव पर कुल विद्युत बल है:', o: ['हमेशा शून्य', 'कभी शून्य नहीं', 'अभिविन्यास पर निर्भर करता है', 'द्विध्रुव आघूर्ण पर निर्भर करता है'], a: 0, ex: 'एक समान विद्युत क्षेत्र में, धनात्मक आवेश पर लगने वाला बल ऋणात्मक आवेश पर लगने वाले बल के बराबर और विपरीत होता है। इस प्रकार, द्विध्रुव पर कुल बल हमेशा शून्य होता है। हालांकि, यह एक कुल बलाघूर्ण का अनुभव कर सकता है।' },
-            { q: 'एक समानांतर प्लेट संधारित्र की धारिता किस पर निर्भर नहीं करती है:', o: ['प्लेटों का क्षेत्रफल', 'प्लेटों के बीच की दूरी', 'प्लेटों के बीच का माध्यम', 'प्लेटों की सामग्री'], a: 3, ex: 'एक समानांतर प्लेट संधारित्र की धारिता C = (k * ε₀ * A) / d द्वारा दी जाती है। यह क्षेत्रफल (A), दूरी (d), और परावैद्युत माध्यम (k) पर निर्भर करती है, लेकिन प्लेटों की सामग्री पर नहीं।' },
-            { q: 'जब एक संधारित्र की प्लेटों के बीच एक परावैद्युत स्लैब डाला जाता है तो उसकी धारिता का क्या होता है?', o: ['घट जाती है', 'बढ़ जाती है', 'वही रहती है', 'शून्य हो जाती है'], a: 1, ex: 'जब परावैद्युतांक K वाला एक परावैद्युत स्लैब डाला जाता है, तो धारिता मूल धारिता का K गुना हो जाती है (C\' = K * C)। चूँकि सभी परावैद्युतों के लिए K > 1 होता है, धारिता बढ़ जाती है।' },
-            { q: 'समविभव सतहें हमेशा होती हैं...', o: ['विद्युत क्षेत्र के समानांतर', 'विद्युत क्षेत्र के लंबवत', 'गोलाकार', 'एक दूसरे के समानांतर'], a: 1, ex: 'एक समविभव सतह पर एक आवेश को स्थानांतरित करने में कोई कार्य नहीं किया जाता है। यह तभी संभव है जब बल की दिशा (विद्युत क्षेत्र) गति की दिशा (सतह के साथ) के लंबवत हो।' },
-            { q: 'दो चालकों के बीच आवेशों को साझा करने की प्रक्रिया कहलाती है:', o: ['प्रेरण', 'चालन', 'ध्रुवीकरण', 'परावैद्युत भंजन'], a: 1, ex: 'चालन वस्तुओं को छूकर या जोड़कर उनके बीच आवेश स्थानांतरित करने की प्रक्रिया है। आवेश उच्च विभव वाली वस्तु से निम्न विभव वाली वस्तु की ओर तब तक प्रवाहित होते हैं जब तक कि वे समान विभव पर न आ जाएं।' },
-            { q: 'गॉस का नियम किसके लिए मान्य है:', o: ['किसी भी खुली सतह के लिए', 'किसी भी बंद सतह के लिए', 'केवल गोलाकार सतहों के लिए', 'केवल सममित सतहों के लिए'], a: 1, ex: 'गॉस का नियम कहता है कि किसी भी काल्पनिक बंद सतह के माध्यम से कुल विद्युत फ्लक्स उस बंद सतह के भीतर संलग्न कुल विद्युत आवेश का 1/ε₀ गुना होता है। यह किसी भी बंद सतह के लिए मान्य है, चाहे उसका आकार या आकार कुछ भी हो।' },
-            { q: 'यदि दो समान बिंदु आवेशों के बीच की दूरी दोगुनी कर दी जाए और उनके अलग-अलग आवेश भी दोगुने कर दिए जाएं, तो उनके बीच के बल का क्या होगा?', o: ['अपरिवर्तित रहता है', 'आधा हो जाता है', 'दोगुना हो जाता है', 'चार गुना हो जाता है'], a: 0, ex: 'बल F = k * q1 * q2 / r^2। नया बल F\' = k * (2q1) * (2q2) / (2r)^2 = k * 4 * q1 * q2 / (4 * r^2) = F। बल अपरिवर्तित रहता है।' }
+             { q: '1C और 5C के दो आवेश हवा में 1 मीटर की दूरी पर रखे गए हैं। उनके द्वारा एक-दूसरे पर लगाए गए बलों का अनुपात है:', o: ['1:5', '5:1', '1:1', '1:25'], a: 2, ex: 'न्यूटन के तीसरे नियम और कूलम्ब के नियम के अनुसार, पहले आवेश द्वारा दूसरे पर लगाया गया बल, दूसरे आवेश द्वारा पहले पर लगाए गए बल के परिमाण में बराबर और दिशा में विपरीत होता है। इसलिए, अनुपात 1:1 है।' },
+             { q: 'एक विद्युत द्विध्रुव को एक समान विद्युत क्षेत्र में रखा गया है। द्विध्रुव पर कुल विद्युत बल है:', o: ['हमेशा शून्य', 'कभी शून्य नहीं', 'अभिविन्यास पर निर्भर करता है', 'द्विध्रुव आघूर्ण पर निर्भर करता है'], a: 0, ex: 'एक समान विद्युत क्षेत्र में, धनात्मक आवेश पर लगने वाला बल ऋणात्मक आवेश पर लगने वाले बल के बराबर और विपरीत होता है। इस प्रकार, द्विध्रुव पर कुल बल हमेशा शून्य होता है। हालांकि, यह एक कुल बलाघूर्ण का अनुभव कर सकता है।' },
+             { q: 'एक समानांतर प्लेट संधारित्र की धारिता किस पर निर्भर नहीं करती है:', o: ['प्लेटों का क्षेत्रफल', 'प्लेटों के बीच की दूरी', 'प्लेटों के बीच का माध्यम', 'प्लेटों की सामग्री'], a: 3, ex: 'एक समानांतर प्लेट संधारित्र की धारिता C = (k * ε₀ * A) / d द्वारा दी जाती है। यह क्षेत्रफल (A), दूरी (d), और परावैद्युत माध्यम (k) पर निर्भर करती है, लेकिन प्लेटों की सामग्री पर नहीं।' },
+             { q: 'जब एक संधारित्र की प्लेटों के बीच एक परावैद्युत स्लैब डाला जाता है तो उसकी धारिता का क्या होता है?', o: ['घट जाती है', 'बढ़ जाती है', 'वही रहती है', 'शून्य हो जाती है'], a: 1, ex: 'जब परावैद्युतांक K वाला एक परावैद्युत स्लैब डाला जाता है, तो धारिता मूल धारिता का K गुना हो जाती है (C\' = K * C)। चूँकि सभी परावैद्युतों के लिए K > 1 होता है, धारिता बढ़ जाती है।' },
+             { q: 'समविभव सतहें हमेशा होती हैं...', o: ['विद्युत क्षेत्र के समानांतर', 'विद्युत क्षेत्र के लंबवत', 'गोलाकार', 'एक दूसरे के समानांतर'], a: 1, ex: 'एक समविभव सतह पर एक आवेश को स्थानांतरित करने में कोई कार्य नहीं किया जाता है। यह तभी संभव है जब बल की दिशा (विद्युत क्षेत्र) गति की दिशा (सतह के साथ) के लंबवत हो।' },
+             { q: 'दो चालकों के बीच आवेशों को साझा करने की प्रक्रिया कहलाती है:', o: ['प्रेरण', 'चालन', 'ध्रुवीकरण', 'परावैद्युत भंजन'], a: 1, ex: 'चालन वस्तुओं को छूकर या जोड़कर उनके बीच आवेश स्थानांतरित करने की प्रक्रिया है। आवेश उच्च विभव वाली वस्तु से निम्न विभव वाली वस्तु की ओर तब तक प्रवाहित होते हैं जब तक कि वे समान विभव पर न आ जाएं।' },
+             { q: 'गॉस का नियम किसके लिए मान्य है:', o: ['किसी भी खुली सतह के लिए', 'किसी भी बंद सतह के लिए', 'केवल गोलाकार सतहों के लिए', 'केवल सममित सतहों के लिए'], a: 1, ex: 'गॉस का नियम कहता है कि किसी भी काल्पनिक बंद सतह के माध्यम से कुल विद्युत फ्लक्स उस बंद सतह के भीतर संलग्न कुल विद्युत आवेश का 1/ε₀ गुना होता है। यह किसी भी बंद सतह के लिए मान्य है, चाहे उसका आकार या आकार कुछ भी हो।' },
+             { q: 'यदि दो समान बिंदु आवेशों के बीच की दूरी दोगुनी कर दी जाए और उनके अलग-अलग आवेश भी दोगुने कर दिए जाएं, तो उनके बीच के बल का क्या होगा?', o: ['अपरिवर्तित रहता है', 'आधा हो जाता है', 'दोगुना हो जाता है', 'चार गुना हो जाता है'], a: 0, ex: 'बल F = k * q1 * q2 / r^2। नया बल F\' = k * (2q1) * (2q2) / (2r)^2 = k * 4 * q1 * q2 / (4 * r^2) = F। बल अपरिवर्तित रहता है।' }
         ];
         const physicsMediumQuestions_or = [
-            { q: '1C ଏବଂ 5C ର ଦୁଇଟି ଚାର୍ଜ ବାୟୁରେ 1m ଦୂରରେ ରଖାଯାଇଛି। ସେମାନଙ୍କ ଦ୍ୱାରା ପରସ୍ପର ଉପରେ ପ୍ରୟୋଗ କରାଯାଉଥିବା ବଳର ଅନୁପାତ କେତେ?', o: ['1:5', '5:1', '1:1', '1:25'], a: 2, ex: 'ନ୍ୟୁଟନ୍‌ଙ୍କ ତୃତୀୟ ନିୟମ ଏବଂ କୁଲମ୍ବଙ୍କ ନିୟମ ଅନୁଯାୟୀ, ପ୍ରଥମ ଚାର୍ଜ ଦ୍ୱାରା ଦ୍ୱିତୀୟ ଚାର୍ଜ ଉପରେ ପ୍ରୟୋଗ କରାଯାଉଥିବା ବଳର ପରିମାଣ ଦ୍ୱିତୀୟ ଚାର୍ଜ ଦ୍ୱାରା ପ୍ରଥମ ଚାର୍ଜ ଉପରେ ପ୍ରୟୋଗ କରାଯାଉଥିବା ବଳ ସହିତ ସମାନ ଏବଂ ଦିଗରେ ବିପରୀତ ଅଟେ। ତେଣୁ, ଅନୁପାତ 1:1 ଅଟେ।' },
-            { q: 'ଏକ ବୈଦ୍ୟୁତିକ ଡାଇପୋଲ୍ ଏକ ସମାନ ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ରରେ ରଖାଯାଇଛି। ଡାଇପୋଲ୍ ଉପରେ ମୋଟ ବୈଦ୍ୟୁତିକ ବଳ କେତେ?', o: ['ସର୍ବଦା ଶୂନ', 'କେବେବି ଶୂନ ନୁହେଁ', 'ଓରିଏଣ୍ଟେସନ୍ ଉପରେ ନିର୍ଭର କରେ', 'ଡାଇପୋଲ୍ ମୋମେଣ୍ଟ ଉପରେ ନିର୍ଭର କରେ'], a: 0, ex: 'ଏକ ସମାନ ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ରରେ, ପଜିଟିଭ୍ ଚାର୍ଜ ଉପରେ ବଳ ନେଗେଟିଭ୍ ଚାର୍ଜ ଉପରେ ଥିବା ବଳ ସହିତ ସମାନ ଏବଂ ବିପରୀତ ଅଟେ। ତେଣୁ, ଡାଇପୋଲ୍ ଉପରେ ମୋଟ ବଳ ସର୍ବଦା ଶୂନ ଅଟେ। ତଥାପି, ଏହା ଏକ ମୋଟ ଟର୍କ ଅନୁଭବ କରିପାରେ।' },
-            { q: 'ଏକ ସମାନ୍ତର ପ୍ଲେଟ୍ କ୍ୟାପାସିଟରର କ୍ୟାପାସିଟାନ୍ସ କାହା ଉପରେ ନିର୍ଭର କରେ ନାହିଁ?', o: ['ପ୍ଲେଟ୍‌ଗୁଡିକର କ୍ଷେତ୍ରଫଳ', 'ପ୍ଲେଟ୍‌ଗୁଡିକ ମଧ୍ୟରେ ଦୂରତା', 'ପ୍ଲେଟ୍‌ଗୁଡିକ ମଧ୍ୟରେ ମାଧ୍ୟମ', 'ପ୍ଲେଟ୍‌ଗୁଡିକର ପଦାର୍ଥ'], a: 3, ex: 'ଏକ ସମାନ୍ତର ପ୍ଲେଟ୍ କ୍ୟାପାସିଟରର କ୍ୟାପାସିଟାନ୍ସ C = (k * ε₀ * A) / d ଦ୍ୱାରା ଦିଆଯାଏ। ଏହା କ୍ଷେତ୍ରଫଳ (A), ଦୂରତା (d), ଏବଂ ଡାଇଲେକ୍ଟ୍ରିକ୍ ମାଧ୍ୟମ (k) ଉପରେ ନିର୍ଭର କରେ, କିନ୍ତୁ ପ୍ଲେଟ୍‌ଗୁଡିକର ପଦାର୍ଥ ଉପରେ ନୁହେଁ।' },
-            { q: 'ଯେତେବେଳେ ଏକ କ୍ୟାପାସିଟରର ପ୍ଲେଟ୍‌ଗୁଡିକ ମଧ୍ୟରେ ଏକ ଡାଇଲେକ୍ଟ୍ରିକ୍ ସ୍ଲାବ୍ ଭର୍ତ୍ତି କରାଯାଏ, ତେବେ ଏହାର କ୍ୟାପାସିଟାନ୍ସର କ’ଣ ହୁଏ?', o: ['କମିଯାଏ', 'ବଢିଯାଏ', 'ସମାନ ରହେ', 'ଶୂନ ହୋଇଯାଏ'], a: 1, ex: 'ଯେତେବେଳେ ଡାଇଲେକ୍ଟ୍ରିକ୍ କନଷ୍ଟାଣ୍ଟ K ଥିବା ଏକ ଡାଇଲେକ୍ଟ୍ରିକ୍ ସ୍ଲାବ୍ ଭର୍ତ୍ତି କରାଯାଏ, କ୍ୟାପାସିଟାନ୍ସ ମୂଳ କ୍ୟାପାସିଟାନ୍ସର K ଗୁଣ ହୋଇଯାଏ (C\' = K * C)। ଯେହେତୁ ସମସ୍ତ ଡାଇଲେକ୍ଟ୍ରିକ୍ ପାଇଁ K > 1, କ୍ୟାପାସିଟାନ୍ସ ବଢିଯାଏ।' },
-            { q: 'ଇକ୍ୱିପୋଟେନ୍ସିଆଲ୍ ପୃଷ୍ଠଗୁଡିକ ସର୍ବଦା ...', o: ['ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର ସହିତ ସମାନ୍ତର', 'ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର ସହିତ ଲମ୍ବ', 'ଗୋଲାକାର', 'ପରସ୍ପର ସହିତ ସମାନ୍ତର'], a: 1, ex: 'ଏକ ଇକ୍ୱିପୋଟେନ୍ସିଆଲ୍ ପୃଷ୍ଠରେ ଏକ ଚାର୍ଜକୁ ଗତି କରାଇବାରେ କୌଣସି କାର୍ଯ୍ୟ କରାଯାଏ ନାହିଁ। ଏହା କେବଳ ସେତେବେଳେ ସମ୍ଭବ ଯେତେବେଳେ ବଳର ଦିଗ (ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର) ଗତିର ଦିଗ (ପୃଷ୍ଠ ସହିତ) ସହିତ ଲମ୍ବ ହୋଇଥାଏ।' },
-            { q: 'ଦୁଇଟି କଣ୍ଡକ୍ଟର ମଧ୍ୟରେ ଚାର୍ଜ ବାଣ୍ଟିବାର ପ୍ରକ୍ରିୟାକୁ କ’ଣ କୁହାଯାଏ?', o: ['ଇଣ୍ଡକସନ୍', 'କଣ୍ଡକସନ୍', 'ପୋଲାରାଇଜେସନ୍', 'ଡାଇଲେକ୍ଟ୍ରିକ୍ ବ୍ରେକ୍‌ଡାଉନ୍'], a: 1, ex: 'କଣ୍ଡକସନ୍ ହେଉଛି ବସ୍ତୁଗୁଡିକୁ ସ୍ପର୍ଶ କରି କିମ୍ବା ସଂଯୋଗ କରି ସେମାନଙ୍କ ମଧ୍ୟରେ ଚାର୍ଜ ସ୍ଥାନାନ୍ତର କରିବାର ପ୍ରକ୍ରିୟା। ଚାର୍ଜଗୁଡିକ ଅଧିକ ପୋଟେନ୍ସିଆଲ୍ ଥିବା ବସ୍ତୁରୁ କମ୍ ପୋଟେନ୍ସିଆଲ୍ ଥିବା ବସ୍ତୁକୁ ସେତେବେଳ ପର୍ଯ୍ୟନ୍ତ ପ୍ରବାହିତ ହୁଏ ଯେପର୍ଯ୍ୟନ୍ତ ସେମାନେ ସମାନ ପୋଟେନ୍ସିଆଲ୍‌ରେ ନ ଆସନ୍ତି।' },
-            { q: 'ଗସ୍‌ଙ୍କ ନିୟମ କାହା ପାଇଁ ବୈଧ?', o: ['ଯେକୌଣସି ଖୋଲା ପୃଷ୍ଠ ପାଇଁ', 'ଯେକୌଣସି ବନ୍ଦ ପୃଷ୍ଠ ପାଇଁ', 'କେବଳ ଗୋଲାକାର ପୃଷ୍ଠ ପାଇଁ', 'କେବଳ ସମମିତ ପୃଷ୍ଠ ପାଇଁ'], a: 1, ex: 'ଗସ୍‌ଙ୍କ ନିୟମ କହେ ଯେ କୌଣସି କାଳ୍ପନିକ ବନ୍ଦ ପୃଷ୍ଠ ମାଧ୍ୟମରେ ମୋଟ ବୈଦ୍ୟୁତିକ ଫ୍ଲକ୍ସ ସେହି ବନ୍ଦ ପୃଷ୍ଠ ଭିତରେ ଥିବା ମୋଟ ବୈଦ୍ୟୁତିକ ଚାର୍ଜର 1/ε₀ ଗୁଣ ସହିତ ସମାନ। ଏହା ଯେକୌଣସି ବନ୍ଦ ପୃଷ୍ଠ ପାଇଁ ବୈଧ, ତାହାର ଆକାର କିମ୍ବା ଆକୃତି ନିର୍ବିଶେଷରେ।' },
-            { q: 'ଯଦି ଦୁଇଟି ସମାନ ପଏଣ୍ଟ ଚାର୍ଜ ମଧ୍ୟରେ ଦୂରତା ଦ୍ୱିଗୁଣିତ ହୁଏ ଏବଂ ସେମାନଙ୍କର ବ୍ୟକ୍ତିଗତ ଚାର୍ଜ ମଧ୍ୟ ଦ୍ୱିଗୁଣିତ ହୁଏ, ତେବେ ସେମାନଙ୍କ ମଧ୍ୟରେ ବଳର କ’ଣ ହେବ?', o: ['ଅପରିବର୍ତ୍ତିତ ରହିବ', 'ଅଧା ହୋଇଯିବ', 'ଦ୍ୱିଗୁଣିତ ହେବ', 'ଚାରି ଗୁଣ ହୋଇଯିବ'], a: 0, ex: 'ବଳ F = k * q1 * q2 / r^2। ନୂତନ ବଳ F\' = k * (2q1) * (2q2) / (2r)^2 = k * 4 * q1 * q2 / (4 * r^2) = F। ବଳ ଅପରିବର୍ତ୍ତିତ ରହିବ।' }
+             { q: '1C ଏବଂ 5C ର ଦୁଇଟି ଚାର୍ଜ ବାୟୁରେ 1m ଦୂରରେ ରଖାଯାଇଛି। ସେମାନଙ୍କ ଦ୍ୱାରା ପରସ୍ପର ଉପରେ ପ୍ରୟୋଗ କରାଯାଉଥିବା ବଳର ଅନୁପାତ କେତେ?', o: ['1:5', '5:1', '1:1', '1:25'], a: 2, ex: 'ନ୍ୟୁଟନ୍‌ଙ୍କ ତୃତୀୟ ନିୟମ ଏବଂ କୁଲମ୍ବଙ୍କ ନିୟମ ଅନୁଯାୟୀ, ପ୍ରଥମ ଚାର୍ଜ ଦ୍ୱାରା ଦ୍ୱିତୀୟ ଚାର୍ଜ ଉପରେ ପ୍ରୟୋଗ କରାଯାଉଥିବା ବଳର ପରିମାଣ ଦ୍ୱିତୀୟ ଚାର୍ଜ ଦ୍ୱାରା ପ୍ରଥମ ଚାର୍ଜ ଉପରେ ପ୍ରୟୋଗ କରାଯାଉଥିବା ବଳ ସହିତ ସମାନ ଏବଂ ଦିଗରେ ବିପରୀତ ଅଟେ। ତେଣୁ, ଅନୁପାତ 1:1 ଅଟେ।' },
+             { q: 'ଏକ ବୈଦ୍ୟୁତିକ ଡାଇପୋଲ୍ ଏକ ସମାନ ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ରରେ ରଖାଯାଇଛି। ଡାଇପୋଲ୍ ଉପରେ ମୋଟ ବୈଦ୍ୟୁତିକ ବଳ କେତେ?', o: ['ସର୍ବଦା ଶୂନ', 'କେବେବି ଶୂନ ନୁହେଁ', 'ଓରିଏଣ୍ଟେସନ୍ ଉପରେ ନିର୍ଭର କରେ', 'ଡାଇପୋଲ୍ ମୋମେଣ୍ଟ ଉପରେ ନିର୍ଭର କରେ'], a: 0, ex: 'ଏକ ସମାନ ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ରରେ, ପଜିଟିଭ୍ ଚାର୍ଜ ଉପରେ ବଳ ନେଗେଟିଭ୍ ଚାର୍ଜ ଉପରେ ଥିବା ବଳ ସହିତ ସମାନ ଏବଂ ବିପରୀତ ଅଟେ। ତେଣୁ, ଡାଇପୋଲ୍ ଉପରେ ମୋଟ ବଳ ସର୍ବଦା ଶୂନ ଅଟେ। ତଥାପି, ଏହା ଏକ ମୋଟ ଟର୍କ ଅନୁଭବ କରିପାରେ।' },
+             { q: 'ଏକ ସମାନ୍ତର ପ୍ଲେଟ୍ କ୍ୟାପାସିଟରର କ୍ୟାପାସିଟାନ୍ସ କାହା ଉପରେ ନିର୍ଭର କରେ ନାହିଁ?', o: ['ପ୍ଲେଟ୍‌ଗୁଡିକର କ୍ଷେତ୍ରଫଳ', 'ପ୍ଲେଟ୍‌ଗୁଡିକ ମଧ୍ୟରେ ଦୂରତା', 'ପ୍ଲେଟ୍‌ଗୁଡିକ ମଧ୍ୟରେ ମାଧ୍ୟମ', 'ପ୍ଲେଟ୍‌ଗୁଡିକର ପଦାର୍ଥ'], a: 3, ex: 'ଏକ ସମାନ୍ତର ପ୍ଲେଟ୍ କ୍ୟାପାସିଟରର କ୍ୟାପାସିଟାନ୍ସ C = (k * ε₀ * A) / d ଦ୍ୱାରା ଦିଆଯାଏ। ଏହା କ୍ଷେତ୍ରଫଳ (A), ଦୂରତା (d), ଏବଂ ଡାଇଲେକ୍ଟ୍ରିକ୍ ମାଧ୍ୟମ (k) ଉପରେ ନିର୍ଭର କରେ, କିନ୍ତୁ ପ୍ଲେଟ୍‌ଗୁଡିକର ପଦାର୍ଥ ଉପରେ ନୁହେଁ।' },
+             { q: 'ଯେତେବେଳେ ଏକ କ୍ୟାପାସିଟରର ପ୍ଲେଟ୍‌ଗୁଡିକ ମଧ୍ୟରେ ଏକ ଡାଇଲେକ୍ଟ୍ରିକ୍ ସ୍ଲାବ୍ ଭର୍ତ୍ତି କରାଯାଏ, ତେବେ ଏହାର କ୍ୟାପାସିଟାନ୍ସର କ’ଣ ହୁଏ?', o: ['କମିଯାଏ', 'ବଢିଯାଏ', 'ସମାନ ରହେ', 'ଶୂନ ହୋଇଯାଏ'], a: 1, ex: 'ଯେତେବେଳେ ଡାଇଲେକ୍ଟ୍ରିକ୍ କନଷ୍ଟାଣ୍ଟ K ଥିବା ଏକ ଡାଇଲେକ୍ଟ୍ରିକ୍ ସ୍ଲାବ୍ ଭର୍ତ୍ତି କରାଯାଏ, କ୍ୟାପାସିଟାନ୍ସ ମୂଳ କ୍ୟାପାସିଟାନ୍ସର K ଗୁଣ ହୋଇଯାଏ (C\' = K * C)। ଯେହେତୁ ସମସ୍ତ ଡାଇଲେକ୍ଟ୍ରିକ୍ ପାଇଁ K > 1, କ୍ୟାପାସିଟାନ୍ସ ବଢିଯାଏ।' },
+             { q: 'ଇକ୍ୱିପୋଟେନ୍ସିଆଲ୍ ପୃଷ୍ଠଗୁଡିକ ସର୍ବଦା ...', o: ['ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର ସହିତ ସମାନ୍ତର', 'ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର ସହିତ ଲମ୍ବ', 'ଗୋଲାକାର', 'ପରସ୍ପର ସହିତ ସମାନ୍ତର'], a: 1, ex: 'ଏକ ଇକ୍ୱିପୋଟେନ୍ସିଆଲ୍ ପୃଷ୍ଠରେ ଏକ ଚାର୍ଜକୁ ଗତି କରାଇବାରେ କୌଣସି କାର୍ଯ୍ୟ କରାଯାଏ ନାହିଁ। ଏହା କେବଳ ସେତେବେଳେ ସମ୍ଭବ ଯେତେବେଳେ ବଳର ଦିଗ (ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର) ଗତିର ଦିଗ (ପୃଷ୍ଠ ସହିତ) ସହିତ ଲମ୍ବ ହୋଇଥାଏ।' },
+             { q: 'ଦୁଇଟି କଣ୍ଡକ୍ଟର ମଧ୍ୟରେ ଚାର୍ଜ ବାଣ୍ଟିବାର ପ୍ରକ୍ରିୟାକୁ କ’ଣ କୁହାଯାଏ?', o: ['ଇଣ୍ଡକସନ୍', 'କଣ୍ଡକସନ୍', 'ପୋଲାରାଇଜେସନ୍', 'ଡାଇଲେକ୍ଟ୍ରିକ୍ ବ୍ରେକ୍‌ଡାଉନ୍'], a: 1, ex: 'କଣ୍ଡକସନ୍ ହେଉଛି ବସ୍ତୁଗୁଡିକୁ ସ୍ପର୍ଶ କରି କିମ୍ବା ସଂଯୋଗ କରି ସେମାନଙ୍କ ମଧ୍ୟରେ ଚାର୍ଜ ସ୍ଥାନାନ୍ତର କରିବାର ପ୍ରକ୍ରିୟା। ଚାର୍ଜଗୁଡିକ ଅଧିକ ପୋଟେନ୍ସିଆଲ୍ ଥିବା ବସ୍ତୁରୁ କମ୍ ପୋଟେନ୍ସିଆଲ୍ ଥିବା ବସ୍ତୁକୁ ସେତେବେଳ ପର୍ଯ୍ୟନ୍ତ ପ୍ରବାହିତ ହୁଏ ଯେପର୍ଯ୍ୟନ୍ତ ସେମାନେ ସମାନ ପୋଟେନ୍ସିଆଲ୍‌ରେ ନ ଆସନ୍ତି।' },
+             { q: 'ଗସ୍‌ଙ୍କ ନିୟମ କାହା ପାଇଁ ବୈଧ?', o: ['ଯେକୌଣସି ଖୋଲା ପୃଷ୍ଠ ପାଇଁ', 'ଯେକୌଣସି ବନ୍ଦ ପୃଷ୍ଠ ପାଇଁ', 'କେବଳ ଗୋଲାକାର ପୃଷ୍ଠ ପାଇଁ', 'କେବଳ ସମମିତ ପୃଷ୍ଠ ପାଇଁ'], a: 1, ex: 'ଗସ୍‌ଙ୍କ ନିୟମ କହେ ଯେ କୌଣସି କାଳ୍ପନିକ ବନ୍ଦ ପୃଷ୍ଠ ମାଧ୍ୟମରେ ମୋଟ ବୈଦ୍ୟୁତିକ ଫ୍ଲକ୍ସ ସେହି ବନ୍ଦ ପୃଷ୍ଠ ଭିତରେ ଥିବା ମୋଟ ବୈଦ୍ୟୁତିକ ଚାର୍ଜର 1/ε₀ ଗୁଣ ସହିତ ସମାନ। ଏହା ଯେକୌଣସି ବନ୍ଦ ପୃଷ୍ଠ ପାଇଁ ବୈଧ, ତାହାର ଆକାର କିମ୍ବା ଆକୃତି ନିର୍ବିଶେଷରେ।' },
+             { q: 'ଯଦି ଦୁଇଟି ସମାନ ପଏଣ୍ଟ ଚାର୍ଜ ମଧ୍ୟରେ ଦୂରତା ଦ୍ୱିଗୁଣିତ ହୁଏ ଏବଂ ସେମାନଙ୍କର ବ୍ୟକ୍ତିଗତ ଚାର୍ଜ ମଧ୍ୟ ଦ୍ୱିଗୁଣିତ ହୁଏ, ତେବେ ସେମାନଙ୍କ ମଧ୍ୟରେ ବଳର କ’ଣ ହେବ?', o: ['ଅପରିବର୍ତ୍ତିତ ରହିବ', 'ଅଧା ହୋଇଯିବ', 'ଦ୍ୱିଗୁଣିତ ହେବ', 'ଚାରି ଗୁଣ ହୋଇଯିବ'], a: 0, ex: 'ବଳ F = k * q1 * q2 / r^2। ନୂତନ ବଳ F\' = k * (2q1) * (2q2) / (2r)^2 = k * 4 * q1 * q2 / (4 * r^2) = F। ବଳ ଅପରିବର୍ତ୍ତିତ ରହିବ।' }
         ];
-
-        const chemistryMediumQuestions_en = [
+        const chemistryMediumQuestions_en= [
             { q: 'In the electrolysis of aqueous NaCl, what is formed at the cathode?', o: ['Na metal', 'Cl2 gas', 'H2 gas', 'O2 gas'], a: 2, ex: "In aqueous NaCl, besides Na+ and Cl- ions, we have H+ and OH- from water. At the cathode (reduction), H+ has a higher reduction potential than Na+, so H2 gas is evolved: 2H+ + 2e- -> H2." },
-            { q: "The Nernst equation relates the cell potential to:", o: ['Temperature and Pressure', 'Concentration of reactants and products', 'Both A and B', 'Only the standard cell potential'], a: 2, ex: "The Nernst equation (E_cell = E°_cell - (RT/nF)lnQ) relates the actual cell potential (E_cell) to the standard cell potential (E°_cell), temperature (T), and the reaction quotient (Q), which depends on reactant/product concentrations." },
-            { q: 'The specific conductance of a 0.1 N KCl solution at 23 °C is 0.012 Ω⁻¹ cm⁻¹. The resistance of the cell containing the solution was found to be 55 Ω. The cell constant is:', o: ['0.142 cm⁻¹', '0.66 cm⁻¹', '0.918 cm⁻¹', '1.12 cm⁻¹'], a: 1, ex: 'Cell Constant = Specific Conductance × Resistance. Cell Constant = 0.012 Ω⁻¹ cm⁻¹ × 55 Ω = 0.66 cm⁻¹.' },
-            { q: 'Which of the following is used in a standard hydrogen electrode (SHE)?', o: ['Zinc rod', 'Copper plate', 'Platinized platinum foil', 'Graphite electrode'], a: 2, ex: 'A Standard Hydrogen Electrode (SHE) consists of a platinized platinum foil immersed in a solution of 1 M H+ ions, with hydrogen gas bubbled over it at 1 atm pressure.' },
-            { q: 'During the charging of a lead-storage battery, the reaction at the anode is:', o: ['PbSO₄ is reduced to Pb', 'Pb is oxidized to PbSO₄', 'PbSO₄ is oxidized to PbO₂', 'PbO₂ is reduced to PbSO₄'], a: 2, ex: 'During charging, the battery acts as an electrolytic cell. At the anode (positive electrode), lead sulfate is oxidized back to lead dioxide: PbSO₄(s) + 2H₂O(l) → PbO₂(s) + 4H⁺(aq) + SO₄²⁻(aq) + 2e⁻.' },
-            { q: "Kohlrausch's law is used to determine:", o: ['Molar conductivity of a strong electrolyte', 'Limiting molar conductivity of a weak electrolyte', 'Degree of dissociation of a strong electrolyte', 'The solubility of any salt'], a: 1, ex: "Kohlrausch's law of independent migration of ions can be used to calculate the limiting molar conductivity of a weak electrolyte by summing the limiting molar conductivities of its constituent ions, which can be obtained from strong electrolytes." },
-            { q: 'How many coulombs are required for the oxidation of 1 mol of H₂O to O₂?', o: ['96500 C', '193000 C', '48250 C', '386000 C'], a: 1, ex: 'The reaction is 2H₂O → O₂ + 4H⁺ + 4e⁻. To oxidize 2 moles of water, 4 moles of electrons are transferred. For 1 mole of water, 2 moles of electrons are transferred. Charge = 2 × F = 2 × 96500 C = 193000 C.' },
-            { q: 'The units of molar conductivity (Λm) are:', o: ['S cm² mol⁻¹', 'S cm⁻¹ mol⁻¹', 'S⁻¹ cm² mol⁻¹', 'S cm⁻² mol'], a: 0, ex: 'Molar conductivity (Λm) is defined as the conductivity (κ) per unit molar concentration (c). Λm = κ / c. The units are typically Siemens centimeter squared per mole (S cm² mol⁻¹).' },
+             { q: "The Nernst equation relates the cell potential to:", o: ['Temperature and Pressure', 'Concentration of reactants and products', 'Both A and B', 'Only the standard cell potential'], a: 2, ex: "The Nernst equation (E_cell = E°_cell - (RT/nF)lnQ) relates the actual cell potential (E_cell) to the standard cell potential (E°_cell), temperature (T), and the reaction quotient (Q), which depends on reactant/product concentrations." },
+             { q: 'The specific conductance of a 0.1 N KCl solution at 23 °C is 0.012 Ω⁻¹ cm⁻¹. The resistance of the cell containing the solution was found to be 55 Ω. The cell constant is:', o: ['0.142 cm⁻¹', '0.66 cm⁻¹', '0.918 cm⁻¹', '1.12 cm⁻¹'], a: 1, ex: 'Cell Constant = Specific Conductance × Resistance. Cell Constant = 0.012 Ω⁻¹ cm⁻¹ × 55 Ω = 0.66 cm⁻¹.' },
+             { q: 'Which of the following is used in a standard hydrogen electrode (SHE)?', o: ['Zinc rod', 'Copper plate', 'Platinized platinum foil', 'Graphite electrode'], a: 2, ex: 'A Standard Hydrogen Electrode (SHE) consists of a platinized platinum foil immersed in a solution of 1 M H+ ions, with hydrogen gas bubbled over it at 1 atm pressure.' },
+             { q: 'During the charging of a lead-storage battery, the reaction at the anode is:', o: ['PbSO₄ is reduced to Pb', 'Pb is oxidized to PbSO₄', 'PbSO₄ is oxidized to PbO₂', 'PbO₂ is reduced to PbSO₄'], a: 2, ex: 'During charging, the battery acts as an electrolytic cell. At the anode (positive electrode), lead sulfate is oxidized back to lead dioxide: PbSO₄(s) + 2H₂O(l) → PbO₂(s) + 4H⁺(aq) + SO₄²⁻(aq) + 2e⁻.' },
+             { q: "Kohlrausch's law is used to determine:", o: ['Molar conductivity of a strong electrolyte', 'Limiting molar conductivity of a weak electrolyte', 'Degree of dissociation of a strong electrolyte', 'The solubility of any salt'], a: 1, ex: "Kohlrausch's law of independent migration of ions can be used to calculate the limiting molar conductivity of a weak electrolyte by summing the limiting molar conductivities of its constituent ions, which can be obtained from strong electrolytes." },
+             { q: 'How many coulombs are required for the oxidation of 1 mol of H₂O to O₂?', o: ['96500 C', '193000 C', '48250 C', '386000 C'], a: 1, ex: 'The reaction is 2H₂O → O₂ + 4H⁺ + 4e⁻. To oxidize 2 moles of water, 4 moles of electrons are transferred. For 1 mole of water, 2 moles of electrons are transferred. Charge = 2 × F = 2 × 96500 C = 193000 C.' },
+             { q: 'The units of molar conductivity (Λm) are:', o: ['S cm² mol⁻¹', 'S cm⁻¹ mol⁻¹', 'S⁻¹ cm² mol⁻¹', 'S cm⁻² mol'], a: 0, ex: 'Molar conductivity (Λm) is defined as the conductivity (κ) per unit molar concentration (c). Λm = κ / c. The units are typically Siemens centimeter squared per mole (S cm² mol⁻¹).' },
         ];
         const chemistryMediumQuestions_hi = [
-            { q: 'जलीय NaCl के विद्युत अपघटन में, कैथोड पर क्या बनता है?', o: ['Na धातु', 'Cl2 गैस', 'H2 गैस', 'O2 गैस'], a: 2, ex: 'जलीय NaCl में, Na+ और Cl- आयनों के अलावा, पानी से H+ और OH- भी होते हैं। कैथोड (अपचयन) पर, H+ का अपचयन विभव Na+ से अधिक होता है, इसलिए H2 गैस निकलती है: 2H+ + 2e- -> H2।' },
-            { q: 'नर्नस्ट समीकरण सेल विभव को किससे संबंधित करता है:', o: ['तापमान और दाब से', 'अभिकारकों और उत्पादों की सांद्रता से', 'A और B दोनों से', 'केवल मानक सेल विभव से'], a: 2, ex: 'नर्नस्ट समीकरण (E_cell = E°_cell - (RT/nF)lnQ) वास्तविक सेल विभव (E_cell) को मानक सेल विभव (E°_cell), तापमान (T), और अभिक्रिया भागफल (Q) से संबंधित करता है, जो अभिकारक/उत्पाद सांद्रता पर निर्भर करता है।' },
-            { q: '23 °C पर 0.1 N KCl विलयन की विशिष्ट चालकता 0.012 Ω⁻¹ cm⁻¹ है। विलयन वाले सेल का प्रतिरोध 55 Ω पाया गया। सेल स्थिरांक है:', o: ['0.142 cm⁻¹', '0.66 cm⁻¹', '0.918 cm⁻¹', '1.12 cm⁻¹'], a: 1, ex: 'सेल स्थिरांक = विशिष्ट चालकता × प्रतिरोध। सेल स्थिरांक = 0.012 Ω⁻¹ cm⁻¹ × 55 Ω = 0.66 cm⁻¹।' },
-            { q: 'मानक हाइड्रोजन इलेक्ट्रोड (SHE) में निम्नलिखित में से किसका उपयोग किया जाता है?', o: ['जिंक रॉड', 'कॉपर प्लेट', 'प्लैटिनीकृत प्लैटिनम फॉइल', 'ग्रेफाइट इलेक्ट्रोड'], a: 2, ex: 'एक मानक हाइड्रोजन इलेक्ट्रोड (SHE) में एक प्लैटिनीकृत प्लैटिनम फॉइल होता है जो 1 M H+ आयनों के विलयन में डूबा होता है, जिस पर 1 atm दाब पर हाइड्रोजन गैस बुदबुदाई जाती है।' },
-            { q: 'लेड-एसिड बैटरी के आवेशन के दौरान, एनोड पर अभिक्रिया होती है:', o: ['PbSO₄ का Pb में अपचयन', 'Pb का PbSO₄ में ऑक्सीकरण', 'PbSO₄ का PbO₂ में ऑक्सीकरण', 'PbO₂ का PbSO₄ में अपचयन'], a: 2, ex: 'आवेशन के दौरान, बैटरी एक विद्युत अपघटनी सेल के रूप में कार्य करती है। एनोड (धनात्मक इलेक्ट्रोड) पर, लेड सल्फेट वापस लेड डाइऑक्साइड में ऑक्सीकृत हो जाता है: PbSO₄(s) + 2H₂O(l) → PbO₂(s) + 4H⁺(aq) + SO₄²⁻(aq) + 2e⁻।' },
-            { q: 'कोलराउश का नियम निर्धारित करने के लिए उपयोग किया जाता है:', o: ['एक प्रबल विद्युत अपघट्य की मोलर चालकता', 'एक दुर्बल विद्युत अपघट्य की सीमांत मोलर चालकता', 'एक प्रबल विद्युत अपघट्य के वियोजन की मात्रा', 'किसी भी लवण की विलेयता'], a: 1, ex: 'कोलराउश के आयनों के स्वतंत्र प्रवासन के नियम का उपयोग एक दुर्बल विद्युत अपघट्य की सीमांत मोलर चालकता की गणना के लिए किया जा सकता है, इसके घटक आयनों की सीमांत मोलर चालकताओं को जोड़कर, जो प्रबल विद्युत अपघट्यों से प्राप्त की जा सकती हैं।' },
-            { q: '1 मोल H₂O के O₂ में ऑक्सीकरण के लिए कितने कूलम्ब की आवश्यकता होती है?', o: ['96500 C', '193000 C', '48250 C', '386000 C'], a: 1, ex: 'अभिक्रिया 2H₂O → O₂ + 4H⁺ + 4e⁻ है। 2 मोल पानी को ऑक्सीकृत करने के लिए, 4 मोल इलेक्ट्रॉन स्थानांतरित होते हैं। 1 मोल पानी के लिए, 2 मोल इलेक्ट्रॉन स्थानांतरित होते हैं। आवेश = 2 × F = 2 × 96500 C = 193000 C।' },
-            { q: 'मोलर चालकता (Λm) की इकाइयाँ हैं:', o: ['S cm² mol⁻¹', 'S cm⁻¹ mol⁻¹', 'S⁻¹ cm² mol⁻¹', 'S cm⁻² mol'], a: 0, ex: 'मोलर चालकता (Λm) को प्रति इकाई मोलर सांद्रता (c) पर चालकता (κ) के रूप में परिभाषित किया गया है। Λm = κ / c। इकाइयाँ आमतौर पर सीमेन्स सेंटीमीटर वर्ग प्रति मोल (S cm² mol⁻¹) होती हैं।' }
+             { q: 'जलीय NaCl के विद्युत अपघटन में, कैथोड पर क्या बनता है?', o: ['Na धातु', 'Cl2 गैस', 'H2 गैस', 'O2 गैस'], a: 2, ex: 'जलीय NaCl में, Na+ और Cl- आयनों के अलावा, पानी से H+ और OH- भी होते हैं। कैथोड (अपचयन) पर, H+ का अपचयन विभव Na+ से अधिक होता है, इसलिए H2 गैस निकलती है: 2H+ + 2e- -> H2।' },
+             { q: 'नर्नस्ट समीकरण सेल विभव को किससे संबंधित करता है:', o: ['तापमान और दाब से', 'अभिकारकों और उत्पादों की सांद्रता से', 'A और B दोनों से', 'केवल मानक सेल विभव से'], a: 2, ex: 'नर्नस्ट समीकरण (E_cell = E°_cell - (RT/nF)lnQ) वास्तविक सेल विभव (E_cell) को मानक सेल विभव (E°_cell), तापमान (T), और अभिक्रिया भागफल (Q) से संबंधित करता है, जो अभिकारक/उत्पाद सांद्रता पर निर्भर करता है।' },
+             { q: '23 °C पर 0.1 N KCl विलयन की विशिष्ट चालकता 0.012 Ω⁻¹ cm⁻¹ है। विलयन वाले सेल का प्रतिरोध 55 Ω पाया गया। सेल स्थिरांक है:', o: ['0.142 cm⁻¹', '0.66 cm⁻¹', '0.918 cm⁻¹', '1.12 cm⁻¹'], a: 1, ex: 'सेल स्थिरांक = विशिष्ट चालकता × प्रतिरोध। सेल स्थिरांक = 0.012 Ω⁻¹ cm⁻¹ × 55 Ω = 0.66 cm⁻¹।' },
+             { q: 'मानक हाइड्रोजन इलेक्ट्रोड (SHE) में निम्नलिखित में से किसका उपयोग किया जाता है?', o: ['जिंक रॉड', 'कॉपर प्लेट', 'प्लैटिनीकृत प्लैटिनम फॉइल', 'ग्रेफाइट इलेक्ट्रोड'], a: 2, ex: 'एक मानक हाइड्रोजन इलेक्ट्रोड (SHE) में एक प्लैटिनीकृत प्लैटिनम फॉइल होता है जो 1 M H+ आयनों के विलयन में डूबा होता है, जिस पर 1 atm दाब पर हाइड्रोजन गैस बुदबुदाई जाती है।' },
+             { q: 'लेड-एसिड बैटरी के आवेशन के दौरान, एनोड पर अभिक्रिया होती है:', o: ['PbSO₄ का Pb में अपचयन', 'Pb का PbSO₄ में ऑक्सीकरण', 'PbSO₄ का PbO₂ में ऑक्सीकरण', 'PbO₂ का PbSO₄ में अपचयन'], a: 2, ex: 'आवेशन के दौरान, बैटरी एक विद्युत अपघटनी सेल के रूप में कार्य करती है। एनोड (धनात्मक इलेक्ट्रोड) पर, लेड सल्फेट वापस लेड डाइऑक्साइड में ऑक्सीकृत हो जाता है: PbSO₄(s) + 2H₂O(l) → PbO₂(s) + 4H⁺(aq) + SO₄²⁻(aq) + 2e⁻।' },
+             { q: 'कोलराउश का नियम निर्धारित करने के लिए उपयोग किया जाता है:', o: ['एक प्रबल विद्युत अपघट्य की मोलर चालकता', 'एक दुर्बल विद्युत अपघट्य की सीमांत मोलर चालकता', 'एक प्रबल विद्युत अपघट्य के वियोजन की मात्रा', 'किसी भी लवण की विलेयता'], a: 1, ex: 'कोलराउश के आयनों के स्वतंत्र प्रवासन के नियम का उपयोग एक दुर्बल विद्युत अपघट्य की सीमांत मोलर चालकता की गणना के लिए किया जा सकता है, इसके घटक आयनों की सीमांत मोलर चालकताओं को जोड़कर, जो प्रबल विद्युत अपघट्यों से प्राप्त की जा सकती हैं।' },
+             { q: '1 मोल H₂O के O₂ में ऑक्सीकरण के लिए कितने कूलम्ब की आवश्यकता होती है?', o: ['96500 C', '193000 C', '48250 C', '386000 C'], a: 1, ex: 'अभिक्रिया 2H₂O → O₂ + 4H⁺ + 4e⁻ है। 2 मोल पानी को ऑक्सीकृत करने के लिए, 4 मोल इलेक्ट्रॉन स्थानांतरित होते हैं। 1 मोल पानी के लिए, 2 मोल इलेक्ट्रॉन स्थानांतरित होते हैं। आवेश = 2 × F = 2 × 96500 C = 193000 C।' },
+             { q: 'मोलर चालकता (Λm) की इकाइयाँ हैं:', o: ['S cm² mol⁻¹', 'S cm⁻¹ mol⁻¹', 'S⁻¹ cm² mol⁻¹', 'S cm⁻² mol'], a: 0, ex: 'मोलर चालकता (Λm) को प्रति इकाई मोलर सांद्रता (c) पर चालकता (κ) के रूप में परिभाषित किया गया है। Λm = κ / c। इकाइयाँ आमतौर पर सीमेन्स सेंटीमीटर वर्ग प्रति मोल (S cm² mol⁻¹) होती हैं।' }
         ];
         const chemistryMediumQuestions_or = [
             { q: 'ଜଳୀୟ NaCl ର ଇଲେକ୍ଟ୍ରୋଲାଇସିସ୍‌ରେ, କ୍ୟାଥୋଡ୍‌ରେ କ’ଣ ସୃଷ୍ଟି ହୁଏ?', o: ['Na ଧାତୁ', 'Cl2 ଗ୍ୟାସ୍', 'H2 ଗ୍ୟାସ୍', 'O2 ଗ୍ୟାସ୍'], a: 2, ex: 'ଜଳୀୟ NaCl ରେ, Na+ ଏବଂ Cl- ଆୟନ ବ୍ୟତୀତ, ଆମର ଜଳରୁ H+ ଏବଂ OH- ମଧ୍ୟ ଅଛି। କ୍ୟାଥୋଡ୍ (ରିଡକ୍ସନ୍) ରେ, H+ ର ରିଡକ୍ସନ୍ ପୋଟେନ୍ସିଆଲ୍ Na+ ଠାରୁ ଅଧିକ, ତେଣୁ H2 ଗ୍ୟାସ୍ ଉତ୍ପନ୍ନ ହୁଏ: 2H+ + 2e- -> H2।' },
@@ -392,7 +382,7 @@
                         { q: 'The property which differentiates two kinds of charges is called:', o: ['Amount of charge', 'Polarity of charge', 'Strength of charge', 'Field of charge'], a: 1, ex: 'Polarity of charge is the property that distinguishes between positive and negative charges.' },
                     ],
                     medium: physicsMediumQuestions_en,
-                    hard: physicsMediumQuestions_en // Using medium questions for hard level
+                    hard: physicsMediumQuestions_en 
                 },
                 hi: {
                     easy: [
@@ -469,12 +459,23 @@
             }
         };
 
+        // --- Core Functions ---
 
         function setLanguage(lang) {
             currentLanguage = lang;
             updateUIText();
             languageScreen.classList.add('hidden');
             mainMenuScreen.classList.remove('hidden');
+        }
+
+        function goBackToLanguageSelect() {
+            mainMenuScreen.classList.add('hidden');
+            languageScreen.classList.remove('hidden');
+            // Reset selections for a clean state
+            selectedDomain = null;
+            selectedDifficulty = null;
+            document.querySelectorAll('.btn-selected').forEach(btn => btn.classList.remove('btn-selected'));
+            startQuizBtn.disabled = true;
         }
 
         function updateUIText() {
@@ -492,46 +493,37 @@
             document.getElementById('score-title').innerText = strings.scoreTitle;
             document.getElementById('final-score-text').innerText = strings.finalScoreText;
             document.getElementById('restart-btn').innerText = strings.restartBtn;
-            document.getElementById('score-counter').innerText = ${strings.scoreCounter} 0;
         }
 
         function selectDomain(domain) {
             selectedDomain = domain;
-            document.getElementById('physics-btn').classList.toggle('bg-blue-500', domain === 'physics');
-            document.getElementById('physics-btn').classList.toggle('btn-secondary', domain !== 'physics');
-            document.getElementById('chemistry-btn').classList.toggle('bg-blue-500', domain === 'chemistry');
-            document.getElementById('chemistry-btn').classList.toggle('btn-secondary', domain !== 'chemistry');
+            document.getElementById('physics-btn').classList.toggle('btn-selected', domain === 'physics');
+            document.getElementById('chemistry-btn').classList.toggle('btn-selected', domain !== 'physics');
             checkSelections();
         }
 
         function selectDifficulty(difficulty) {
             selectedDifficulty = difficulty;
-            document.getElementById('easy-btn').classList.toggle('bg-blue-500', difficulty === 'easy');
-            document.getElementById('easy-btn').classList.toggle('btn-secondary', difficulty !== 'easy');
-            document.getElementById('medium-btn').classList.toggle('bg-blue-500', difficulty === 'medium');
-            document.getElementById('medium-btn').classList.toggle('btn-secondary', difficulty !== 'medium');
-            document.getElementById('hard-btn').classList.toggle('bg-blue-500', difficulty === 'hard');
-            document.getElementById('hard-btn').classList.toggle('btn-secondary', difficulty !== 'hard');
+            document.getElementById('easy-btn').classList.toggle('btn-selected', difficulty === 'easy');
+            document.getElementById('medium-btn').classList.toggle('btn-selected', difficulty === 'medium');
+            document.getElementById('hard-btn').classList.toggle('btn-selected', difficulty === 'hard');
             checkSelections();
         }
         
         function checkSelections() {
             if (selectedDomain && selectedDifficulty) {
                 startQuizBtn.disabled = false;
-                startQuizBtn.classList.remove('opacity-50', 'cursor-not-allowed');
             }
         }
 
         function startQuiz() {
             currentQuestionIndex = 0;
             score = 0;
-            
-            // Simplified logic to get questions from the new structure
             const questionSet = questionBank[selectedDomain][currentLanguage][selectedDifficulty];
             questions = shuffleArray(questionSet).slice(0, 8);
-            
             mainMenuScreen.classList.add('hidden');
             quizScreen.classList.remove('hidden');
+            document.getElementById('score-counter').innerText = `${uiStrings[currentLanguage].scoreCounter} 0`;
             displayQuestion();
         }
 
@@ -544,9 +536,8 @@
             const questionData = questions[currentQuestionIndex];
             const strings = uiStrings[currentLanguage];
 
-            document.getElementById('question-counter').innerText = ${strings.questionCounter} ${currentQuestionIndex + 1}/${questions.length};
-            document.getElementById('score-counter').innerText = ${strings.scoreCounter} ${score};
-            document.getElementById('progress-bar').style.width = ${((currentQuestionIndex + 1) / questions.length) * 100}%;
+            document.getElementById('question-counter').innerText = `${strings.questionCounter} ${currentQuestionIndex + 1}/${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestionIndex) / questions.length) * 100}%`;
             document.getElementById('question-text').innerText = questionData.q;
 
             const optionsContainer = document.getElementById('options-container');
@@ -555,28 +546,34 @@
                 const optionElement = document.createElement('div');
                 optionElement.className = 'option text-left';
                 optionElement.innerText = option;
-                optionElement.onclick = () => checkAnswer(index, optionElement);
+                optionElement.onclick = () => checkAnswer(index);
                 optionsContainer.appendChild(optionElement);
             });
+            // Update progress bar after rendering
+            setTimeout(() => {
+                 document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+            }, 100);
         }
         
-        function checkAnswer(selectedIndex, selectedElement) {
+        function checkAnswer(selectedIndex) {
             const questionData = questions[currentQuestionIndex];
             const isCorrect = selectedIndex === questionData.a;
             
-            // Disable all options after one is clicked
             const options = document.querySelectorAll('.option');
-            options.forEach(opt => opt.style.pointerEvents = 'none');
-
+            options.forEach((opt, index) => {
+                opt.style.pointerEvents = 'none'; // Disable all options
+                if(index === questionData.a) {
+                    opt.classList.add('correct'); // Always show correct answer
+                }
+            });
 
             if (isCorrect) {
-                selectedElement.classList.add('correct');
                 score++;
-                showCrackedEffect();
+                document.getElementById('score-counter').innerText = `${uiStrings[currentLanguage].scoreCounter} ${score}`;
+                showConfettiEffect();
                 showFeedback(true);
             } else {
-                selectedElement.classList.add('wrong');
-                options[questionData.a].classList.add('correct');
+                options[selectedIndex].classList.add('wrong'); // Mark the user's wrong choice
                 showFeedback(false);
             }
         }
@@ -584,64 +581,80 @@
         function showFeedback(isCorrect) {
             const questionData = questions[currentQuestionIndex];
             const strings = uiStrings[currentLanguage];
+            const feedbackExplanation = document.getElementById('feedback-explanation');
 
             document.getElementById('feedback-title').innerText = isCorrect ? strings.correctTitle : strings.wrongTitle;
             
-            if (!isCorrect) {
-                document.getElementById('feedback-explanation').innerHTML = `
-                    <p class="font-bold">${strings.explanationHeader}</p>
-                    <p>${questionData.ex}</p>`;
-                document.getElementById('feedback-explanation').classList.remove('hidden');
-            } else {
-                 document.getElementById('feedback-explanation').innerHTML = ''; // Clear explanation on correct answer
-                 document.getElementById('feedback-explanation').classList.add('hidden');
-            }
+            feedbackExplanation.innerHTML = `<p class="font-bold mb-2">${strings.explanationHeader}</p><p>${questionData.ex}</p>`;
 
             const nextBtn = document.getElementById('next-question-btn');
-            if (currentQuestionIndex === questions.length - 1) {
-                nextBtn.innerText = strings.finishQuizBtn;
-            } else {
-                nextBtn.innerText = strings.nextQuestionBtn;
-            }
+            nextBtn.innerText = (currentQuestionIndex === questions.length - 1) ? strings.finishQuizBtn : strings.nextQuestionBtn;
             
-            setTimeout(() => {
-                feedbackModal.classList.add('show');
-            }, 1000); // Wait a bit to show feedback
+            setTimeout(() => feedbackModal.classList.add('show'), 800);
         }
 
         function nextQuestion() {
             feedbackModal.classList.remove('show');
             currentQuestionIndex++;
-            displayQuestion();
+            setTimeout(displayQuestion, 300); // Add a small delay for smooth transition
         }
         
         function endQuiz() {
             quizScreen.classList.add('hidden');
             scoreScreen.classList.remove('hidden');
-            document.getElementById('final-score').innerText = ${score} / ${questions.length};
+            const finalScoreEl = document.getElementById('final-score');
+            const finalScoreValue = score;
+            const totalQuestions = questions.length;
+            finalScoreEl.innerText = `0 / ${totalQuestions}`;
+            let currentDisplayScore = 0;
+
+            const counter = setInterval(() => {
+                currentDisplayScore++;
+                finalScoreEl.innerText = `${currentDisplayScore} / ${totalQuestions}`;
+                if (currentDisplayScore >= finalScoreValue) {
+                    clearInterval(counter);
+                    if(finalScoreValue / totalQuestions >= 0.7) { // Confetti for high scores
+                        showConfettiEffect();
+                    }
+                }
+            }, 120);
         }
         
-        function restartQuiz() {
+        function returnToMenu() {
+            // Hide any active screens
             scoreScreen.classList.add('hidden');
+            quizScreen.classList.add('hidden');
+            
+            // Show the main menu
             mainMenuScreen.classList.remove('hidden');
-            // Reset selections
+            
+            // Reset selections for a clean state
             selectedDomain = null;
             selectedDifficulty = null;
-            document.querySelectorAll('#main-menu-screen button').forEach(btn => {
-                btn.classList.remove('bg-blue-500');
-                if(!btn.classList.contains('btn-primary')) {
-                    btn.classList.add('btn-secondary');
-                }
-            });
+            
+            document.querySelectorAll('.btn-selected').forEach(btn => btn.classList.remove('btn-selected'));
             startQuizBtn.disabled = true;
-            startQuizBtn.classList.add('opacity-50', 'cursor-not-allowed');
         }
 
-        function showCrackedEffect() {
-            crackedEffect.classList.remove('hidden');
-            setTimeout(() => {
-                crackedEffect.classList.add('hidden');
-            }, 1500); // Duration of the animation
+        function showConfettiEffect() {
+            const confettiContainer = document.getElementById('confetti-container');
+            if (!confettiContainer) return;
+            confettiContainer.innerHTML = '';
+            const colors = ['#5773ff', '#35a2fd', '#89f7fe', '#38ef7d', '#f7d794'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.backgroundColor = color;
+                confetti.style.boxShadow = `0 0 5px ${color}, 0 0 10px ${color}`;
+                const size = Math.random() * 8 + 6 + 'px';
+                confetti.style.width = size;
+                confetti.style.height = size;
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                confettiContainer.appendChild(confetti);
+            }
         }
         
         function shuffleArray(array) {
@@ -652,9 +665,10 @@
             return array;
         }
 
-        // Initialize with default language text until user selects
+        // Initialize with default language text
         updateUIText();
 
     </script>
 </body>
 </html>
+
