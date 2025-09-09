@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Quest: Electrostatics & Electrochemistry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0c29;
+            background: -webkit-linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            color: #e0e0e0;
+        }
+
+        .container-main {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #89f7fe 0%, #66a6ff 100%);
+            color: #1a202c;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(116, 164, 255, 0.5);
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px 0 rgba(116, 164, 255, 0.75);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .option {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            margin-bottom: 1rem;
+        }
+        .option:hover {
+            background-color: rgba(102, 166, 255, 0.3);
+            border-color: #66a6ff;
+        }
+        .option.correct {
+            background: linear-gradient(90deg, #11998e, #38ef7d);
+            border-color: #38ef7d;
+            animation: pulse-green 0.8s infinite;
+        }
+        .option.wrong {
+            background: linear-gradient(90deg, #cb2d3e, #ef473a);
+            border-color: #ef473a;
+            animation: shake 0.5s;
+        }
+
+        .feedback-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .feedback-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .feedback-content {
+            transform: scale(0.7);
+            transition: transform 0.3s;
+        }
+        .feedback-modal.show .feedback-content {
+            transform: scale(1);
+        }
+
+        .cracked-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGtxMTJocm5zZGdqenNpaTNsdjNkbWd5cTljazFudmF6bnd3a2YwcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MhHziT1812gFe/giphy.gif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0;
+            animation: fade-in-out 1.5s ease-in-out;
+        }
+
+        @keyframes fade-in-out {
+            0% { opacity: 0; }
+            25% { opacity: 1; }
+            75% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(56, 239, 125, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(56, 239, 125, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 239, 125, 0); }
+        }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center">
+
+    <div id="cracked-effect" class="cracked-overlay hidden"></div>
+
+    <div class="container-main text-center">
+
+        <!-- Language Selection Screen -->
+        <div id="language-screen" class="card">
+            <h1 class="text-4xl font-bold mb-2">Welcome!</h1>
+            <p class="text-xl mb-8">Please Select Your Language</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="setLanguage('en')" class="btn-primary">English</button>
+                <button onclick="setLanguage('hi')" class="btn-primary">हिन्दी</button>
+                <button onclick="setLanguage('or')" class="btn-primary">ଓଡ଼ିଆ</button>
+            </div>
+        </div>
+
+        <!-- Main Menu Screen -->
+        <div id="main-menu-screen" class="card hidden">
+            <h1 id="main-menu-title" class="text-4xl font-bold mb-4">Science Quest</h1>
+            <p id="main-menu-subtitle" class="text-xl mb-8">Choose your domain and difficulty</p>
+            
+            <!-- Domain Selection -->
+            <div class="mb-8">
+                <h2 id="domain-title" class="text-2xl font-semibold mb-4">Select Domain</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button id="physics-btn" onclick="selectDomain('physics')" class="p-6 rounded-xl text-lg font-semibold transition-all duration-300 btn-secondary">Physics (Electrostatics)</button>
+                    <button id="chemistry-btn" onclick="selectDomain('chemistry')" class="p-6 rounded-xl text-lg font-semibold transition-all duration-300 btn-secondary">Chemistry (Electrochemistry)</button>
+                </div>
+            </div>
+
+            <!-- Difficulty Selection -->
+            <div>
+                <h2 id="difficulty-title" class="text-2xl font-semibold mb-4">Select Difficulty</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button id="easy-btn" onclick="selectDifficulty('easy')" class="p-4 rounded-xl text-lg font-semibold transition-all duration-300 btn-secondary">Easy</button>
+                    <button id="medium-btn" onclick="selectDifficulty('medium')" class="p-4 rounded-xl text-lg font-semibold transition-all duration-300 btn-secondary">Medium</button>
+                    <button id="hard-btn" onclick="selectDifficulty('hard')" class="p-4 rounded-xl text-lg font-semibold transition-all duration-300 btn-secondary">Hard</button>
+                </div>
+            </div>
+
+            <button id="start-quiz-btn" onclick="startQuiz()" class="btn-primary mt-12 w-full md:w-auto opacity-50 cursor-not-allowed" disabled>Start Quiz</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="card hidden">
+            <div class="flex justify-between items-center mb-6">
+                <p id="question-counter" class="text-lg font-semibold">Question 1/8</p>
+                <p id="score-counter" class="text-lg font-semibold">Score: 0</p>
+            </div>
+            <div class="h-1 bg-gray-700 rounded-full mb-6">
+                <div id="progress-bar" class="h-1 bg-blue-400 rounded-full" style="width: 12.5%;"></div>
+            </div>
+            <h2 id="question-text" class="text-2xl font-semibold mb-8 min-h-[100px]"></h2>
+            <div id="options-container"></div>
+        </div>
+        
+        <!-- Score Screen -->
+        <div id="score-screen" class="card hidden">
+            <h2 id="score-title" class="text-4xl font-bold mb-4">Quiz Complete!</h2>
+            <p id="final-score-text" class="text-2xl mb-8">Your final score is:</p>
+            <p id="final-score" class="text-8xl font-bold mb-12 text-blue-300">0</p>
+            <button id="restart-btn" onclick="restartQuiz()" class="btn-primary">Play Again</button>
+        </div>
+
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="feedback-modal" class="feedback-modal">
+        <div id="feedback-content" class="feedback-content card text-center w-11/12 max-w-md">
+            <h2 id="feedback-title" class="text-3xl font-bold mb-4"></h2>
+            <p id="feedback-explanation" class="text-lg mb-6"></p>
+            <button id="next-question-btn" onclick="nextQuestion()" class="btn-primary">Next Question</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const languageScreen = document.getElementById('language-screen');
+        const mainMenuScreen = document.getElementById('main-menu-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const scoreScreen = document.getElementById('score-screen');
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const feedbackModal = document.getElementById('feedback-modal');
+        const crackedEffect = document.getElementById('cracked-effect');
+
+        // Game State
+        let currentLanguage = 'en';
+        let selectedDomain = null;
+        let selectedDifficulty = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let questions = [];
+
+        // UI Strings for Localization
+        const uiStrings = {
+            en: {
+                mainMenuTitle: 'Science Quest',
+                mainMenuSubtitle: 'Choose your domain and difficulty',
+                domainTitle: 'Select Domain',
+                physicsBtn: 'Physics (Electrostatics)',
+                chemistryBtn: 'Chemistry (Electrochemistry)',
+                difficultyTitle: 'Select Difficulty',
+                easyBtn: 'Easy',
+                mediumBtn: 'Medium',
+                hardBtn: 'Hard',
+                startQuizBtn: 'Start Quiz',
+                questionCounter: 'Question',
+                scoreCounter: 'Score:',
+                scoreTitle: 'Quiz Complete!',
+                finalScoreText: 'Your final score is:',
+                restartBtn: 'Play Again',
+                correctTitle: 'Powerful!',
+                wrongTitle: 'Oops!',
+                explanationHeader: 'Correct Answer & Explanation:',
+                nextQuestionBtn: 'Next Question',
+                finishQuizBtn: 'Finish Quiz'
+            },
+            hi: {
+                mainMenuTitle: 'विज्ञान क्वेस्ट',
+                mainMenuSubtitle: 'अपना डोमेन और कठिनाई चुनें',
+                domainTitle: 'डोमेन चुनें',
+                physicsBtn: 'भौतिकी (इलेक्ट्रोस्टैटिक्स)',
+                chemistryBtn: 'रसायन विज्ञान (इलेक्ट्रोकैमिस्ट्री)',
+                difficultyTitle: 'कठिनाई चुनें',
+                easyBtn: 'आसान',
+                mediumBtn: 'मध्यम',
+                hardBtn: 'कठिन',
+                startQuizBtn: 'क्विज़ शुरू करें',
+                questionCounter: 'प्रश्न',
+                scoreCounter: 'स्कोर:',
+                scoreTitle: 'क्विज़ पूरा हुआ!',
+                finalScoreText: 'आपका अंतिम स्कोर है:',
+                restartBtn: 'फिर से खेलें',
+                correctTitle: 'बहुत बढ़िया!',
+                wrongTitle: 'ओह!',
+                explanationHeader: 'सही उत्तर और स्पष्टीकरण:',
+                nextQuestionBtn: 'अगला प्रश्न',
+                finishQuizBtn: 'क्विज़ समाप्त करें'
+            },
+            or: {
+                mainMenuTitle: 'ବିଜ୍ଞାନ କୁଇଜ୍',
+                mainMenuSubtitle: 'ଆପଣଙ୍କର ଡୋମେନ୍ ଏବଂ କଠିନତା ବାଛନ୍ତୁ',
+                domainTitle: 'ଡୋମେନ୍ ବାଛନ୍ତୁ',
+                physicsBtn: 'ପଦାର୍ଥ ବିଜ୍ଞାନ (ଇଲେକ୍ଟ୍ରୋଷ୍ଟାଟିକ୍ସ)',
+                chemistryBtn: 'ରସାୟନ ବିଜ୍ଞାନ (ଇଲେକ୍ଟ୍ରୋକେମିଷ୍ଟ୍ରି)',
+                difficultyTitle: 'କଠିନତା ବାଛନ୍ତୁ',
+                easyBtn: 'ସହଜ',
+                mediumBtn: 'ମଧ୍ୟମ',
+                hardBtn: 'କଠିନ',
+                startQuizBtn: 'କୁଇଜ୍ ଆରମ୍ଭ କରନ୍ତୁ',
+                questionCounter: 'ପ୍ରଶ୍ନ',
+                scoreCounter: 'ସ୍କୋର:',
+                scoreTitle: 'କୁଇଜ୍ ସମାପ୍ତ!',
+                finalScoreText: 'ଆପଣଙ୍କର ଅନ୍ତିମ ସ୍କୋର:',
+                restartBtn: 'ପୁଣି ଖେଳନ୍ତୁ',
+                correctTitle: 'ଉତ୍ତମ!',
+                wrongTitle: 'ଭୁଲ୍!',
+                explanationHeader: 'ସଠିକ୍ ଉତ୍ତର ଏବଂ ବ୍ୟାଖ୍ୟା:',
+                nextQuestionBtn: 'ପରବର୍ତ୍ତୀ ପ୍ରଶ୍ନ',
+                finishQuizBtn: 'କୁଇଜ୍ ସମାପ୍ତ କରନ୍ତୁ'
+            }
+        };
+
+        // --- Question Bank (Restructured) ---
+        const physicsMediumQuestions_en = [
+            { q: 'Two charges of 1C and 5C are placed 1m apart in air. The ratio of the forces exerted by them on each other is:', o: ['1:5', '5:1', '1:1', '1:25'], a: 2, ex: "According to Newton's third law and Coulomb's Law, the force exerted by the first charge on the second is equal in magnitude and opposite in direction to the force exerted by the second charge on the first. Therefore, the ratio is 1:1." },
+            { q: 'An electric dipole is placed in a uniform electric field. The net electric force on the dipole is:', o: ['Always zero', 'Never zero', 'Depends on the orientation', 'Depends on the dipole moment'], a: 0, ex: 'In a uniform electric field, the force on the positive charge is equal and opposite to the force on the negative charge. Thus, the net force on the dipole is always zero. However, it may experience a net torque.' },
+            { q: 'The capacitance of a parallel plate capacitor does NOT depend on:', o: ['Area of the plates', 'Distance between the plates', 'Medium between the plates', 'Material of the plates'], a: 3, ex: 'The capacitance of a parallel plate capacitor is given by C = (k * ε₀ * A) / d. It depends on the area (A), distance (d), and the dielectric medium (k), but not on the material of the plates.' },
+            { q: 'What happens to the capacitance of a capacitor when a dielectric slab is inserted between its plates?', o: ['Decreases', 'Increases', 'Remains the same', 'Becomes zero'], a: 1, ex: 'When a dielectric slab with dielectric constant K is inserted, the capacitance becomes K times the original capacitance (C\' = K * C). Since K > 1 for all dielectrics, the capacitance increases.' },
+            { q: 'Equipotential surfaces are always...', o: ['Parallel to the electric field', 'Perpendicular to the electric field', 'Spherical', 'Parallel to each other'], a: 1, ex: 'No work is done in moving a charge on an equipotential surface. This is only possible if the direction of the force (electric field) is perpendicular to the direction of motion (along the surface).' },
+            { q: 'The process of sharing charges between two conductors is called:', o: ['Induction', 'Conduction', 'Polarization', 'Dielectric breakdown'], a: 1, ex: 'Conduction is the process of transferring charge between objects by touching or connecting them. Charges flow from the object with higher potential to the one with lower potential until they are at the same potential.' },
+            { q: 'Gauss\'s law is valid for:', o: ['Any open surface', 'Any closed surface', 'Only spherical surfaces', 'Only symmetrical surfaces'], a: 1, ex: "Gauss's law states that the net electric flux through any hypothetical closed surface is equal to 1/ε₀ times the net electric charge enclosed within that closed surface. It is valid for any closed surface, regardless of its shape or size." },
+            { q: 'If the distance between two equal point charges is doubled and their individual charges are also doubled, what would happen to the force between them?', o: ['Remains unchanged', 'Becomes half', 'Doubled', 'Becomes four times'], a: 0, ex: 'Force F = k * q1 * q2 / r^2. New force F\' = k * (2q1) * (2q2) / (2r)^2 = k * 4 * q1 * q2 / (4 * r^2) = F. The force remains unchanged.' },
+        ];
+        const physicsMediumQuestions_hi = [
+            { q: '1C और 5C के दो आवेश हवा में 1 मीटर की दूरी पर रखे गए हैं। उनके द्वारा एक-दूसरे पर लगाए गए बलों का अनुपात है:', o: ['1:5', '5:1', '1:1', '1:25'], a: 2, ex: 'न्यूटन के तीसरे नियम और कूलम्ब के नियम के अनुसार, पहले आवेश द्वारा दूसरे पर लगाया गया बल, दूसरे आवेश द्वारा पहले पर लगाए गए बल के परिमाण में बराबर और दिशा में विपरीत होता है। इसलिए, अनुपात 1:1 है।' },
+            { q: 'एक विद्युत द्विध्रुव को एक समान विद्युत क्षेत्र में रखा गया है। द्विध्रुव पर कुल विद्युत बल है:', o: ['हमेशा शून्य', 'कभी शून्य नहीं', 'अभिविन्यास पर निर्भर करता है', 'द्विध्रुव आघूर्ण पर निर्भर करता है'], a: 0, ex: 'एक समान विद्युत क्षेत्र में, धनात्मक आवेश पर लगने वाला बल ऋणात्मक आवेश पर लगने वाले बल के बराबर और विपरीत होता है। इस प्रकार, द्विध्रुव पर कुल बल हमेशा शून्य होता है। हालांकि, यह एक कुल बलाघूर्ण का अनुभव कर सकता है।' },
+            { q: 'एक समानांतर प्लेट संधारित्र की धारिता किस पर निर्भर नहीं करती है:', o: ['प्लेटों का क्षेत्रफल', 'प्लेटों के बीच की दूरी', 'प्लेटों के बीच का माध्यम', 'प्लेटों की सामग्री'], a: 3, ex: 'एक समानांतर प्लेट संधारित्र की धारिता C = (k * ε₀ * A) / d द्वारा दी जाती है। यह क्षेत्रफल (A), दूरी (d), और परावैद्युत माध्यम (k) पर निर्भर करती है, लेकिन प्लेटों की सामग्री पर नहीं।' },
+            { q: 'जब एक संधारित्र की प्लेटों के बीच एक परावैद्युत स्लैब डाला जाता है तो उसकी धारिता का क्या होता है?', o: ['घट जाती है', 'बढ़ जाती है', 'वही रहती है', 'शून्य हो जाती है'], a: 1, ex: 'जब परावैद्युतांक K वाला एक परावैद्युत स्लैब डाला जाता है, तो धारिता मूल धारिता का K गुना हो जाती है (C\' = K * C)। चूँकि सभी परावैद्युतों के लिए K > 1 होता है, धारिता बढ़ जाती है।' },
+            { q: 'समविभव सतहें हमेशा होती हैं...', o: ['विद्युत क्षेत्र के समानांतर', 'विद्युत क्षेत्र के लंबवत', 'गोलाकार', 'एक दूसरे के समानांतर'], a: 1, ex: 'एक समविभव सतह पर एक आवेश को स्थानांतरित करने में कोई कार्य नहीं किया जाता है। यह तभी संभव है जब बल की दिशा (विद्युत क्षेत्र) गति की दिशा (सतह के साथ) के लंबवत हो।' },
+            { q: 'दो चालकों के बीच आवेशों को साझा करने की प्रक्रिया कहलाती है:', o: ['प्रेरण', 'चालन', 'ध्रुवीकरण', 'परावैद्युत भंजन'], a: 1, ex: 'चालन वस्तुओं को छूकर या जोड़कर उनके बीच आवेश स्थानांतरित करने की प्रक्रिया है। आवेश उच्च विभव वाली वस्तु से निम्न विभव वाली वस्तु की ओर तब तक प्रवाहित होते हैं जब तक कि वे समान विभव पर न आ जाएं।' },
+            { q: 'गॉस का नियम किसके लिए मान्य है:', o: ['किसी भी खुली सतह के लिए', 'किसी भी बंद सतह के लिए', 'केवल गोलाकार सतहों के लिए', 'केवल सममित सतहों के लिए'], a: 1, ex: 'गॉस का नियम कहता है कि किसी भी काल्पनिक बंद सतह के माध्यम से कुल विद्युत फ्लक्स उस बंद सतह के भीतर संलग्न कुल विद्युत आवेश का 1/ε₀ गुना होता है। यह किसी भी बंद सतह के लिए मान्य है, चाहे उसका आकार या आकार कुछ भी हो।' },
+            { q: 'यदि दो समान बिंदु आवेशों के बीच की दूरी दोगुनी कर दी जाए और उनके अलग-अलग आवेश भी दोगुने कर दिए जाएं, तो उनके बीच के बल का क्या होगा?', o: ['अपरिवर्तित रहता है', 'आधा हो जाता है', 'दोगुना हो जाता है', 'चार गुना हो जाता है'], a: 0, ex: 'बल F = k * q1 * q2 / r^2। नया बल F\' = k * (2q1) * (2q2) / (2r)^2 = k * 4 * q1 * q2 / (4 * r^2) = F। बल अपरिवर्तित रहता है।' }
+        ];
+        const physicsMediumQuestions_or = [
+            { q: '1C ଏବଂ 5C ର ଦୁଇଟି ଚାର୍ଜ ବାୟୁରେ 1m ଦୂରରେ ରଖାଯାଇଛି। ସେମାନଙ୍କ ଦ୍ୱାରା ପରସ୍ପର ଉପରେ ପ୍ରୟୋଗ କରାଯାଉଥିବା ବଳର ଅନୁପାତ କେତେ?', o: ['1:5', '5:1', '1:1', '1:25'], a: 2, ex: 'ନ୍ୟୁଟନ୍‌ଙ୍କ ତୃତୀୟ ନିୟମ ଏବଂ କୁଲମ୍ବଙ୍କ ନିୟମ ଅନୁଯାୟୀ, ପ୍ରଥମ ଚାର୍ଜ ଦ୍ୱାରା ଦ୍ୱିତୀୟ ଚାର୍ଜ ଉପରେ ପ୍ରୟୋଗ କରାଯାଉଥିବା ବଳର ପରିମାଣ ଦ୍ୱିତୀୟ ଚାର୍ଜ ଦ୍ୱାରା ପ୍ରଥମ ଚାର୍ଜ ଉପରେ ପ୍ରୟୋଗ କରାଯାଉଥିବା ବଳ ସହିତ ସମାନ ଏବଂ ଦିଗରେ ବିପରୀତ ଅଟେ। ତେଣୁ, ଅନୁପାତ 1:1 ଅଟେ।' },
+            { q: 'ଏକ ବୈଦ୍ୟୁତିକ ଡାଇପୋଲ୍ ଏକ ସମାନ ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ରରେ ରଖାଯାଇଛି। ଡାଇପୋଲ୍ ଉପରେ ମୋଟ ବୈଦ୍ୟୁତିକ ବଳ କେତେ?', o: ['ସର୍ବଦା ଶୂନ', 'କେବେବି ଶୂନ ନୁହେଁ', 'ଓରିଏଣ୍ଟେସନ୍ ଉପରେ ନିର୍ଭର କରେ', 'ଡାଇପୋଲ୍ ମୋମେଣ୍ଟ ଉପରେ ନିର୍ଭର କରେ'], a: 0, ex: 'ଏକ ସମାନ ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ରରେ, ପଜିଟିଭ୍ ଚାର୍ଜ ଉପରେ ବଳ ନେଗେଟିଭ୍ ଚାର୍ଜ ଉପରେ ଥିବା ବଳ ସହିତ ସମାନ ଏବଂ ବିପରୀତ ଅଟେ। ତେଣୁ, ଡାଇପୋଲ୍ ଉପରେ ମୋଟ ବଳ ସର୍ବଦା ଶୂନ ଅଟେ। ତଥାପି, ଏହା ଏକ ମୋଟ ଟର୍କ ଅନୁଭବ କରିପାରେ।' },
+            { q: 'ଏକ ସମାନ୍ତର ପ୍ଲେଟ୍ କ୍ୟାପାସିଟରର କ୍ୟାପାସିଟାନ୍ସ କାହା ଉପରେ ନିର୍ଭର କରେ ନାହିଁ?', o: ['ପ୍ଲେଟ୍‌ଗୁଡିକର କ୍ଷେତ୍ରଫଳ', 'ପ୍ଲେଟ୍‌ଗୁଡିକ ମଧ୍ୟରେ ଦୂରତା', 'ପ୍ଲେଟ୍‌ଗୁଡିକ ମଧ୍ୟରେ ମାଧ୍ୟମ', 'ପ୍ଲେଟ୍‌ଗୁଡିକର ପଦାର୍ଥ'], a: 3, ex: 'ଏକ ସମାନ୍ତର ପ୍ଲେଟ୍ କ୍ୟାପାସିଟରର କ୍ୟାପାସିଟାନ୍ସ C = (k * ε₀ * A) / d ଦ୍ୱାରା ଦିଆଯାଏ। ଏହା କ୍ଷେତ୍ରଫଳ (A), ଦୂରତା (d), ଏବଂ ଡାଇଲେକ୍ଟ୍ରିକ୍ ମାଧ୍ୟମ (k) ଉପରେ ନିର୍ଭର କରେ, କିନ୍ତୁ ପ୍ଲେଟ୍‌ଗୁଡିକର ପଦାର୍ଥ ଉପରେ ନୁହେଁ।' },
+            { q: 'ଯେତେବେଳେ ଏକ କ୍ୟାପାସିଟରର ପ୍ଲେଟ୍‌ଗୁଡିକ ମଧ୍ୟରେ ଏକ ଡାଇଲେକ୍ଟ୍ରିକ୍ ସ୍ଲାବ୍ ଭର୍ତ୍ତି କରାଯାଏ, ତେବେ ଏହାର କ୍ୟାପାସିଟାନ୍ସର କ’ଣ ହୁଏ?', o: ['କମିଯାଏ', 'ବଢିଯାଏ', 'ସମାନ ରହେ', 'ଶୂନ ହୋଇଯାଏ'], a: 1, ex: 'ଯେତେବେଳେ ଡାଇଲେକ୍ଟ୍ରିକ୍ କନଷ୍ଟାଣ୍ଟ K ଥିବା ଏକ ଡାଇଲେକ୍ଟ୍ରିକ୍ ସ୍ଲାବ୍ ଭର୍ତ୍ତି କରାଯାଏ, କ୍ୟାପାସିଟାନ୍ସ ମୂଳ କ୍ୟାପାସିଟାନ୍ସର K ଗୁଣ ହୋଇଯାଏ (C\' = K * C)। ଯେହେତୁ ସମସ୍ତ ଡାଇଲେକ୍ଟ୍ରିକ୍ ପାଇଁ K > 1, କ୍ୟାପାସିଟାନ୍ସ ବଢିଯାଏ।' },
+            { q: 'ଇକ୍ୱିପୋଟେନ୍ସିଆଲ୍ ପୃଷ୍ଠଗୁଡିକ ସର୍ବଦା ...', o: ['ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର ସହିତ ସମାନ୍ତର', 'ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର ସହିତ ଲମ୍ବ', 'ଗୋଲାକାର', 'ପରସ୍ପର ସହିତ ସମାନ୍ତର'], a: 1, ex: 'ଏକ ଇକ୍ୱିପୋଟେନ୍ସିଆଲ୍ ପୃଷ୍ଠରେ ଏକ ଚାର୍ଜକୁ ଗତି କରାଇବାରେ କୌଣସି କାର୍ଯ୍ୟ କରାଯାଏ ନାହିଁ। ଏହା କେବଳ ସେତେବେଳେ ସମ୍ଭବ ଯେତେବେଳେ ବଳର ଦିଗ (ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର) ଗତିର ଦିଗ (ପୃଷ୍ଠ ସହିତ) ସହିତ ଲମ୍ବ ହୋଇଥାଏ।' },
+            { q: 'ଦୁଇଟି କଣ୍ଡକ୍ଟର ମଧ୍ୟରେ ଚାର୍ଜ ବାଣ୍ଟିବାର ପ୍ରକ୍ରିୟାକୁ କ’ଣ କୁହାଯାଏ?', o: ['ଇଣ୍ଡକସନ୍', 'କଣ୍ଡକସନ୍', 'ପୋଲାରାଇଜେସନ୍', 'ଡାଇଲେକ୍ଟ୍ରିକ୍ ବ୍ରେକ୍‌ଡାଉନ୍'], a: 1, ex: 'କଣ୍ଡକସନ୍ ହେଉଛି ବସ୍ତୁଗୁଡିକୁ ସ୍ପର୍ଶ କରି କିମ୍ବା ସଂଯୋଗ କରି ସେମାନଙ୍କ ମଧ୍ୟରେ ଚାର୍ଜ ସ୍ଥାନାନ୍ତର କରିବାର ପ୍ରକ୍ରିୟା। ଚାର୍ଜଗୁଡିକ ଅଧିକ ପୋଟେନ୍ସିଆଲ୍ ଥିବା ବସ୍ତୁରୁ କମ୍ ପୋଟେନ୍ସିଆଲ୍ ଥିବା ବସ୍ତୁକୁ ସେତେବେଳ ପର୍ଯ୍ୟନ୍ତ ପ୍ରବାହିତ ହୁଏ ଯେପର୍ଯ୍ୟନ୍ତ ସେମାନେ ସମାନ ପୋଟେନ୍ସିଆଲ୍‌ରେ ନ ଆସନ୍ତି।' },
+            { q: 'ଗସ୍‌ଙ୍କ ନିୟମ କାହା ପାଇଁ ବୈଧ?', o: ['ଯେକୌଣସି ଖୋଲା ପୃଷ୍ଠ ପାଇଁ', 'ଯେକୌଣସି ବନ୍ଦ ପୃଷ୍ଠ ପାଇଁ', 'କେବଳ ଗୋଲାକାର ପୃଷ୍ଠ ପାଇଁ', 'କେବଳ ସମମିତ ପୃଷ୍ଠ ପାଇଁ'], a: 1, ex: 'ଗସ୍‌ଙ୍କ ନିୟମ କହେ ଯେ କୌଣସି କାଳ୍ପନିକ ବନ୍ଦ ପୃଷ୍ଠ ମାଧ୍ୟମରେ ମୋଟ ବୈଦ୍ୟୁତିକ ଫ୍ଲକ୍ସ ସେହି ବନ୍ଦ ପୃଷ୍ଠ ଭିତରେ ଥିବା ମୋଟ ବୈଦ୍ୟୁତିକ ଚାର୍ଜର 1/ε₀ ଗୁଣ ସହିତ ସମାନ। ଏହା ଯେକୌଣସି ବନ୍ଦ ପୃଷ୍ଠ ପାଇଁ ବୈଧ, ତାହାର ଆକାର କିମ୍ବା ଆକୃତି ନିର୍ବିଶେଷରେ।' },
+            { q: 'ଯଦି ଦୁଇଟି ସମାନ ପଏଣ୍ଟ ଚାର୍ଜ ମଧ୍ୟରେ ଦୂରତା ଦ୍ୱିଗୁଣିତ ହୁଏ ଏବଂ ସେମାନଙ୍କର ବ୍ୟକ୍ତିଗତ ଚାର୍ଜ ମଧ୍ୟ ଦ୍ୱିଗୁଣିତ ହୁଏ, ତେବେ ସେମାନଙ୍କ ମଧ୍ୟରେ ବଳର କ’ଣ ହେବ?', o: ['ଅପରିବର୍ତ୍ତିତ ରହିବ', 'ଅଧା ହୋଇଯିବ', 'ଦ୍ୱିଗୁଣିତ ହେବ', 'ଚାରି ଗୁଣ ହୋଇଯିବ'], a: 0, ex: 'ବଳ F = k * q1 * q2 / r^2। ନୂତନ ବଳ F\' = k * (2q1) * (2q2) / (2r)^2 = k * 4 * q1 * q2 / (4 * r^2) = F। ବଳ ଅପରିବର୍ତ୍ତିତ ରହିବ।' }
+        ];
+
+        const chemistryMediumQuestions_en = [
+            { q: 'In the electrolysis of aqueous NaCl, what is formed at the cathode?', o: ['Na metal', 'Cl2 gas', 'H2 gas', 'O2 gas'], a: 2, ex: "In aqueous NaCl, besides Na+ and Cl- ions, we have H+ and OH- from water. At the cathode (reduction), H+ has a higher reduction potential than Na+, so H2 gas is evolved: 2H+ + 2e- -> H2." },
+            { q: "The Nernst equation relates the cell potential to:", o: ['Temperature and Pressure', 'Concentration of reactants and products', 'Both A and B', 'Only the standard cell potential'], a: 2, ex: "The Nernst equation (E_cell = E°_cell - (RT/nF)lnQ) relates the actual cell potential (E_cell) to the standard cell potential (E°_cell), temperature (T), and the reaction quotient (Q), which depends on reactant/product concentrations." },
+            { q: 'The specific conductance of a 0.1 N KCl solution at 23 °C is 0.012 Ω⁻¹ cm⁻¹. The resistance of the cell containing the solution was found to be 55 Ω. The cell constant is:', o: ['0.142 cm⁻¹', '0.66 cm⁻¹', '0.918 cm⁻¹', '1.12 cm⁻¹'], a: 1, ex: 'Cell Constant = Specific Conductance × Resistance. Cell Constant = 0.012 Ω⁻¹ cm⁻¹ × 55 Ω = 0.66 cm⁻¹.' },
+            { q: 'Which of the following is used in a standard hydrogen electrode (SHE)?', o: ['Zinc rod', 'Copper plate', 'Platinized platinum foil', 'Graphite electrode'], a: 2, ex: 'A Standard Hydrogen Electrode (SHE) consists of a platinized platinum foil immersed in a solution of 1 M H+ ions, with hydrogen gas bubbled over it at 1 atm pressure.' },
+            { q: 'During the charging of a lead-storage battery, the reaction at the anode is:', o: ['PbSO₄ is reduced to Pb', 'Pb is oxidized to PbSO₄', 'PbSO₄ is oxidized to PbO₂', 'PbO₂ is reduced to PbSO₄'], a: 2, ex: 'During charging, the battery acts as an electrolytic cell. At the anode (positive electrode), lead sulfate is oxidized back to lead dioxide: PbSO₄(s) + 2H₂O(l) → PbO₂(s) + 4H⁺(aq) + SO₄²⁻(aq) + 2e⁻.' },
+            { q: "Kohlrausch's law is used to determine:", o: ['Molar conductivity of a strong electrolyte', 'Limiting molar conductivity of a weak electrolyte', 'Degree of dissociation of a strong electrolyte', 'The solubility of any salt'], a: 1, ex: "Kohlrausch's law of independent migration of ions can be used to calculate the limiting molar conductivity of a weak electrolyte by summing the limiting molar conductivities of its constituent ions, which can be obtained from strong electrolytes." },
+            { q: 'How many coulombs are required for the oxidation of 1 mol of H₂O to O₂?', o: ['96500 C', '193000 C', '48250 C', '386000 C'], a: 1, ex: 'The reaction is 2H₂O → O₂ + 4H⁺ + 4e⁻. To oxidize 2 moles of water, 4 moles of electrons are transferred. For 1 mole of water, 2 moles of electrons are transferred. Charge = 2 × F = 2 × 96500 C = 193000 C.' },
+            { q: 'The units of molar conductivity (Λm) are:', o: ['S cm² mol⁻¹', 'S cm⁻¹ mol⁻¹', 'S⁻¹ cm² mol⁻¹', 'S cm⁻² mol'], a: 0, ex: 'Molar conductivity (Λm) is defined as the conductivity (κ) per unit molar concentration (c). Λm = κ / c. The units are typically Siemens centimeter squared per mole (S cm² mol⁻¹).' },
+        ];
+        const chemistryMediumQuestions_hi = [
+            { q: 'जलीय NaCl के विद्युत अपघटन में, कैथोड पर क्या बनता है?', o: ['Na धातु', 'Cl2 गैस', 'H2 गैस', 'O2 गैस'], a: 2, ex: 'जलीय NaCl में, Na+ और Cl- आयनों के अलावा, पानी से H+ और OH- भी होते हैं। कैथोड (अपचयन) पर, H+ का अपचयन विभव Na+ से अधिक होता है, इसलिए H2 गैस निकलती है: 2H+ + 2e- -> H2।' },
+            { q: 'नर्नस्ट समीकरण सेल विभव को किससे संबंधित करता है:', o: ['तापमान और दाब से', 'अभिकारकों और उत्पादों की सांद्रता से', 'A और B दोनों से', 'केवल मानक सेल विभव से'], a: 2, ex: 'नर्नस्ट समीकरण (E_cell = E°_cell - (RT/nF)lnQ) वास्तविक सेल विभव (E_cell) को मानक सेल विभव (E°_cell), तापमान (T), और अभिक्रिया भागफल (Q) से संबंधित करता है, जो अभिकारक/उत्पाद सांद्रता पर निर्भर करता है।' },
+            { q: '23 °C पर 0.1 N KCl विलयन की विशिष्ट चालकता 0.012 Ω⁻¹ cm⁻¹ है। विलयन वाले सेल का प्रतिरोध 55 Ω पाया गया। सेल स्थिरांक है:', o: ['0.142 cm⁻¹', '0.66 cm⁻¹', '0.918 cm⁻¹', '1.12 cm⁻¹'], a: 1, ex: 'सेल स्थिरांक = विशिष्ट चालकता × प्रतिरोध। सेल स्थिरांक = 0.012 Ω⁻¹ cm⁻¹ × 55 Ω = 0.66 cm⁻¹।' },
+            { q: 'मानक हाइड्रोजन इलेक्ट्रोड (SHE) में निम्नलिखित में से किसका उपयोग किया जाता है?', o: ['जिंक रॉड', 'कॉपर प्लेट', 'प्लैटिनीकृत प्लैटिनम फॉइल', 'ग्रेफाइट इलेक्ट्रोड'], a: 2, ex: 'एक मानक हाइड्रोजन इलेक्ट्रोड (SHE) में एक प्लैटिनीकृत प्लैटिनम फॉइल होता है जो 1 M H+ आयनों के विलयन में डूबा होता है, जिस पर 1 atm दाब पर हाइड्रोजन गैस बुदबुदाई जाती है।' },
+            { q: 'लेड-एसिड बैटरी के आवेशन के दौरान, एनोड पर अभिक्रिया होती है:', o: ['PbSO₄ का Pb में अपचयन', 'Pb का PbSO₄ में ऑक्सीकरण', 'PbSO₄ का PbO₂ में ऑक्सीकरण', 'PbO₂ का PbSO₄ में अपचयन'], a: 2, ex: 'आवेशन के दौरान, बैटरी एक विद्युत अपघटनी सेल के रूप में कार्य करती है। एनोड (धनात्मक इलेक्ट्रोड) पर, लेड सल्फेट वापस लेड डाइऑक्साइड में ऑक्सीकृत हो जाता है: PbSO₄(s) + 2H₂O(l) → PbO₂(s) + 4H⁺(aq) + SO₄²⁻(aq) + 2e⁻।' },
+            { q: 'कोलराउश का नियम निर्धारित करने के लिए उपयोग किया जाता है:', o: ['एक प्रबल विद्युत अपघट्य की मोलर चालकता', 'एक दुर्बल विद्युत अपघट्य की सीमांत मोलर चालकता', 'एक प्रबल विद्युत अपघट्य के वियोजन की मात्रा', 'किसी भी लवण की विलेयता'], a: 1, ex: 'कोलराउश के आयनों के स्वतंत्र प्रवासन के नियम का उपयोग एक दुर्बल विद्युत अपघट्य की सीमांत मोलर चालकता की गणना के लिए किया जा सकता है, इसके घटक आयनों की सीमांत मोलर चालकताओं को जोड़कर, जो प्रबल विद्युत अपघट्यों से प्राप्त की जा सकती हैं।' },
+            { q: '1 मोल H₂O के O₂ में ऑक्सीकरण के लिए कितने कूलम्ब की आवश्यकता होती है?', o: ['96500 C', '193000 C', '48250 C', '386000 C'], a: 1, ex: 'अभिक्रिया 2H₂O → O₂ + 4H⁺ + 4e⁻ है। 2 मोल पानी को ऑक्सीकृत करने के लिए, 4 मोल इलेक्ट्रॉन स्थानांतरित होते हैं। 1 मोल पानी के लिए, 2 मोल इलेक्ट्रॉन स्थानांतरित होते हैं। आवेश = 2 × F = 2 × 96500 C = 193000 C।' },
+            { q: 'मोलर चालकता (Λm) की इकाइयाँ हैं:', o: ['S cm² mol⁻¹', 'S cm⁻¹ mol⁻¹', 'S⁻¹ cm² mol⁻¹', 'S cm⁻² mol'], a: 0, ex: 'मोलर चालकता (Λm) को प्रति इकाई मोलर सांद्रता (c) पर चालकता (κ) के रूप में परिभाषित किया गया है। Λm = κ / c। इकाइयाँ आमतौर पर सीमेन्स सेंटीमीटर वर्ग प्रति मोल (S cm² mol⁻¹) होती हैं।' }
+        ];
+        const chemistryMediumQuestions_or = [
+            { q: 'ଜଳୀୟ NaCl ର ଇଲେକ୍ଟ୍ରୋଲାଇସିସ୍‌ରେ, କ୍ୟାଥୋଡ୍‌ରେ କ’ଣ ସୃଷ୍ଟି ହୁଏ?', o: ['Na ଧାତୁ', 'Cl2 ଗ୍ୟାସ୍', 'H2 ଗ୍ୟାସ୍', 'O2 ଗ୍ୟାସ୍'], a: 2, ex: 'ଜଳୀୟ NaCl ରେ, Na+ ଏବଂ Cl- ଆୟନ ବ୍ୟତୀତ, ଆମର ଜଳରୁ H+ ଏବଂ OH- ମଧ୍ୟ ଅଛି। କ୍ୟାଥୋଡ୍ (ରିଡକ୍ସନ୍) ରେ, H+ ର ରିଡକ୍ସନ୍ ପୋଟେନ୍ସିଆଲ୍ Na+ ଠାରୁ ଅଧିକ, ତେଣୁ H2 ଗ୍ୟାସ୍ ଉତ୍ପନ୍ନ ହୁଏ: 2H+ + 2e- -> H2।' },
+            { q: 'ନର୍ନଷ୍ଟ ସମୀକରଣ ସେଲ୍ ପୋଟେନ୍ସିଆଲକୁ କାହା ସହିତ ସମ୍ବନ୍ଧିତ କରେ?', o: ['ତାପମାତ୍ରା ଏବଂ ଚାପ', 'ପ୍ରତିକ୍ରିୟକ ଏବଂ ଉତ୍ପାଦର ଏକାଗ୍ରତା', 'ଉଭୟ A ଏବଂ B', 'କେବଳ ମାନକ ସେଲ୍ ପୋଟେନ୍ସିଆଲ୍'], a: 2, ex: 'ନର୍ନଷ୍ଟ ସମୀକରଣ (E_cell = E°_cell - (RT/nF)lnQ) ପ୍ରକୃତ ସେଲ୍ ପୋଟେନ୍ସିଆଲ୍ (E_cell) କୁ ମାନକ ସେଲ୍ ପୋଟେନ୍ସିଆଲ୍ (E°_cell), ତାପମାତ୍ରା (T), ଏବଂ ପ୍ରତିକ୍ରିୟା କୋସିଏଣ୍ଟ (Q) ସହିତ ସମ୍ବନ୍ଧିତ କରେ, ଯାହା ପ୍ରତିକ୍ରିୟକ/ଉତ୍ପାଦର ଏକାଗ୍ରତା ଉପରେ ନିର୍ଭର କରେ।' },
+            { q: '23 °C ରେ 0.1 N KCl ଦ୍ରବଣର ନିର୍ଦ୍ଦିଷ୍ଟ କଣ୍ଡକ୍ଟାନ୍ସ 0.012 Ω⁻¹ cm⁻¹ ଅଟେ। ଦ୍ରବଣ ଥିବା ସେଲ୍‌ର ପ୍ରତିରୋଧ 55 Ω ଥିଲା। ସେଲ୍ କନଷ୍ଟାଣ୍ଟ କେତେ?', o: ['0.142 cm⁻¹', '0.66 cm⁻¹', '0.918 cm⁻¹', '1.12 cm⁻¹'], a: 1, ex: 'ସେଲ୍ କନଷ୍ଟାଣ୍ଟ = ନିର୍ଦ୍ଦିଷ୍ଟ କଣ୍ଡକ୍ଟାନ୍ସ × ପ୍ରତିରୋଧ। ସେଲ୍ କନଷ୍ଟାଣ୍ଟ = 0.012 Ω⁻¹ cm⁻¹ × 55 Ω = 0.66 cm⁻¹।' },
+            { q: 'ଏକ ମାନକ ହାଇଡ୍ରୋଜେନ୍ ଇଲେକ୍ଟ୍ରୋଡ୍ (SHE) ରେ ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ବ୍ୟବହୃତ ହୁଏ?', o: ['ଜିଙ୍କ୍ ରଡ୍', 'କପର୍ ପ୍ଲେଟ୍', 'ପ୍ଲାଟିନାଇଜ୍ଡ୍ ପ୍ଲାଟିନମ୍ ଫอยଲ୍', 'ଗ୍ରାଫାଇଟ୍ ଇଲେକ୍ଟ୍ରୋଡ୍'], a: 2, ex: 'ଏକ ମାନକ ହାଇଡ୍ରୋଜେନ୍ ଇଲେକ୍ଟ୍ରୋଡ୍ (SHE) ରେ ଏକ ପ୍ଲାଟିନାଇଜ୍ଡ୍ ପ୍ଲାଟିନମ୍ ଫอยଲ୍ ଥାଏ ଯାହା 1 M H+ ଆୟନର ଦ୍ରବଣରେ ବୁଡି ରହିଥାଏ, ଯାହା ଉପରେ 1 atm ଚାପରେ ହାଇଡ୍ରୋଜେନ୍ ଗ୍ୟାସ୍ ବବ୍ଲ୍ କରାଯାଏ।' },
+            { q: 'ଏକ ଲେଡ୍-ଷ୍ଟୋରେଜ୍ ବ୍ୟାଟେରୀ ଚାର୍ଜିଂ ସମୟରେ, ଆନୋଡ୍‌ରେ ପ୍ରତିକ୍ରିୟା କ’ଣ?', o: ['PbSO₄ Pb କୁ ରିଡ୍ୟୁସ୍ ହୁଏ', 'Pb PbSO₄ କୁ ଅକ୍ସିଡାଇଜ୍ ହୁଏ', 'PbSO₄ PbO₂ କୁ ଅକ୍ସିଡାଇଜ୍ ହୁଏ', 'PbO₂ PbSO₄ କୁ ରିଡ୍ୟୁସ୍ ହୁଏ'], a: 2, ex: 'ଚାର୍ଜିଂ ସମୟରେ, ବ୍ୟାଟେରୀ ଏକ ଇଲେକ୍ଟ୍ରୋଲାଇଟିକ୍ ସେଲ୍ ଭାବରେ କାର୍ଯ୍ୟ କରେ। ଆନୋଡ୍ (ପଜିଟିଭ୍ ଇଲେକ୍ଟ୍ରୋଡ୍) ରେ, ଲେଡ୍ ସଲଫେଟ୍ ପୁନର୍ବାର ଲେଡ୍ ଡାଇଅକ୍ସାଇଡ୍‌କୁ ଅକ୍ସିଡାଇଜ୍ ହୁଏ: PbSO₄(s) + 2H₂O(l) → PbO₂(s) + 4H⁺(aq) + SO₄²⁻(aq) + 2e⁻।' },
+            { q: 'କୋହଲରାଉଶଙ୍କ ନିୟମ କ’ଣ ନିର୍ଣ୍ଣୟ କରିବା ପାଇଁ ବ୍ୟବହୃତ ହୁଏ?', o: ['ଏକ ଶକ୍ତିଶାଳୀ ଇଲେକ୍ଟ୍ରୋଲାଇଟର ମୋଲାର୍ କଣ୍ଡକ୍ଟିଭିଟି', 'ଏକ ଦୁର୍ବଳ ଇଲେକ୍ଟ୍ରୋଲାଇଟର ସୀମିତ ମୋଲାର୍ କଣ୍ଡକ୍ଟିଭିଟି', 'ଏକ ଶକ୍ତିଶାଳୀ ଇଲେକ୍ଟ୍ରୋଲାଇଟର ଡିସୋସିଏସନ୍ ଡିଗ୍ରୀ', 'ଯେକୌଣସି ଲୁଣର ଦ୍ରବଣୀୟତା'], a: 1, ex: 'କୋହଲରାଉଶଙ୍କ ଆୟନମାନଙ୍କର ସ୍ୱାଧୀନ ମାଇଗ୍ରେସନ୍ ନିୟମ ଏକ ଦୁର୍ବଳ ଇଲେକ୍ଟ୍ରୋଲାଇଟର ସୀମିତ ମୋଲାର୍ କଣ୍ଡକ୍ଟିଭିଟି ଗଣନା କରିବା ପାଇଁ ବ୍ୟବହୃତ ହୋଇପାରେ, ଏହାର ଗଠନକାରୀ ଆୟନମାନଙ୍କର ସୀମିତ ମୋଲାର୍ କଣ୍ଡକ୍ଟିଭିଟିକୁ ଯୋଗ କରି, ଯାହା ଶକ୍ତିଶାଳୀ ଇଲେକ୍ଟ୍ରୋଲାଇଟ୍‌ରୁ ପ୍ରାପ୍ତ ହୋଇପାରେ।' },
+            { q: '1 ମୋଲ୍ H₂O କୁ O₂ ରେ ଅକ୍ସିଡେସନ୍ ପାଇଁ କେତେ କୁଲମ୍ବ ଆବଶ୍ୟକ?', o: ['96500 C', '193000 C', '48250 C', '386000 C'], a: 1, ex: 'ପ୍ରତିକ୍ରିୟାଟି ହେଉଛି 2H₂O → O₂ + 4H⁺ + 4e⁻। 2 ମୋଲ୍ ଜଳକୁ ଅକ୍ସିଡାଇଜ୍ କରିବା ପାଇଁ, 4 ମୋଲ୍ ଇଲେକ୍ଟ୍ରନ୍ ସ୍ଥାନାନ୍ତରିତ ହୁଏ। 1 ମୋଲ୍ ଜଳ ପାଇଁ, 2 ମୋଲ୍ ଇଲେକ୍ଟ୍ରନ୍ ସ୍ଥାନାନ୍ତରିତ ହୁଏ। ଚାର୍ଜ = 2 × F = 2 × 96500 C = 193000 C।' },
+            { q: 'ମୋଲାର୍ କଣ୍ଡକ୍ଟିଭିଟି (Λm) ର ୟୁନିଟ୍ କ’ଣ?', o: ['S cm² mol⁻¹', 'S cm⁻¹ mol⁻¹', 'S⁻¹ cm² mol⁻¹', 'S cm⁻² mol'], a: 0, ex: 'ମୋଲାର୍ କଣ୍ଡକ୍ଟିଭିଟି (Λm) କୁ ପ୍ରତି ୟୁନିଟ୍ ମୋଲାର୍ ଏକାଗ୍ରତା (c) ରେ କଣ୍ଡକ୍ଟିଭିଟି (κ) ଭାବରେ ବ୍ୟାଖ୍ୟା କରାଯାଇଛି। Λm = κ / c। ୟୁନିଟ୍‌ଗୁଡିକ ସାଧାରଣତଃ ସିମେନ୍ସ ସେଣ୍ଟିମିଟର ବର୍ଗ ପ୍ରତି ମୋଲ୍ (S cm² mol⁻¹) ଅଟେ।' }
+        ];
+
+        const questionBank = {
+            physics: {
+                en: {
+                    easy: [
+                        { q: 'The SI unit of electric charge is:', o: ['Ampere', 'Coulomb', 'Volt', 'Ohm'], a: 1, ex: 'The SI unit of electric charge is the Coulomb (C). An Ampere is the unit of current, a Volt is the unit of potential difference, and an Ohm is the unit of resistance.' },
+                        { q: 'A device used to store electric charge is called:', o: ['Resistor', 'Inductor', 'Capacitor', 'Transistor'], a: 2, ex: 'A capacitor is a device that stores electrical energy in an electric field. It is a passive electronic component with two terminals.' },
+                        { q: "Coulomb's law is similar to which law?", o: ["Ohm's Law", "Newton's Law of Gravitation", "Faraday's Law", "Kirchhoff's Law"], a: 1, ex: "Coulomb's law, which describes the electrostatic force between charges, is mathematically similar to Newton's Law of Universal Gravitation, which describes the gravitational force between masses. Both are inverse-square laws." },
+                        { q: 'The space around a charge where its influence can be felt is called:', o: ['Electric flux', 'Electric field', 'Electric potential', 'Electric current'], a: 1, ex: 'An electric field is the region around an electric charge in which an electrostatic force is exerted on other charges.' },
+                        { q: 'Which of the following is a vector quantity?', o: ['Electric Charge', 'Electric Potential', 'Electric Field Intensity', 'Electric Flux'], a: 2, ex: 'Electric Field Intensity is a vector quantity as it has both magnitude and direction. The other quantities are scalars.' },
+                        { q: 'The work done in moving a unit positive charge from infinity to a point in an electric field is called:', o: ['Electric current', 'Electric flux', 'Electric potential', 'Electric dipole'], a: 2, ex: 'Electric potential at a point is defined as the work done per unit charge in bringing a positive test charge from infinity to that point.' },
+                        { q: 'An electric dipole consists of:', o: ['Two similar charges', 'Two opposite and equal charges separated by a distance', 'A single positive charge', 'A single negative charge'], a: 1, ex: 'An electric dipole is a pair of equal and opposite point charges separated by a small distance.' },
+                        { q: 'The property which differentiates two kinds of charges is called:', o: ['Amount of charge', 'Polarity of charge', 'Strength of charge', 'Field of charge'], a: 1, ex: 'Polarity of charge is the property that distinguishes between positive and negative charges.' },
+                    ],
+                    medium: physicsMediumQuestions_en,
+                    hard: physicsMediumQuestions_en // Using medium questions for hard level
+                },
+                hi: {
+                    easy: [
+                        { q: 'विद्युत आवेश का SI मात्रक है:', o: ['एम्पीयर', 'कूलम्ब', 'वोल्ट', 'ओम'], a: 1, ex: 'विद्युत आवेश का SI मात्रक कूलम्ब (C) है। एम्पीयर धारा का, वोल्ट विभवांतर का, और ओम प्रतिरोध का मात्रक है।' },
+                        { q: 'विद्युत आवेश को संग्रहीत करने के लिए उपयोग किए जाने वाले उपकरण को कहा जाता है:', o: ['प्रतिरोधक', 'प्रेरक', 'संधारित्र', 'ट्रांजिस्टर'], a: 2, ex: 'संधारित्र एक उपकरण है जो एक विद्युत क्षेत्र में विद्युत ऊर्जा संग्रहीत करता है। यह दो टर्मिनलों वाला एक निष्क्रिय इलेक्ट्रॉनिक घटक है।' },
+                        { q: 'कूलम्ब का नियम किस नियम के समान है?', o: ['ओम का नियम', 'न्यूटन का गुरुत्वाकर्षण नियम', 'फैराडे का नियम', 'किरचॉफ का नियम'], a: 1, ex: 'कूलम्ब का नियम, जो आवेशों के बीच इलेक्ट्रोस्टैटिक बल का वर्णन करता है, गणितीय रूप से न्यूटन के सार्वभौमिक गुरुत्वाकर्षण के नियम के समान है, जो द्रव्यमान के बीच गुरुत्वाकर्षण बल का वर्णन करता है। दोनों व्युत्क्रम-वर्ग नियम हैं।' },
+                        { q: 'एक आवेश के आसपास का स्थान जहाँ उसका प्रभाव महसूस किया जा सकता है, कहलाता है:', o: ['विद्युत फ्लक्स', 'विद्युत क्षेत्र', 'विद्युत विभव', 'विद्युत धारा'], a: 1, ex: 'विद्युत क्षेत्र एक विद्युत आवेश के आसपास का वह क्षेत्र है जिसमें अन्य आवेशों पर एक इलेक्ट्रोस्टैटिक बल लगाया जाता है।' },
+                        { q: 'निम्नलिखित में से कौन सी एक सदिश राशि है?', o: ['विद्युत आवेश', 'विद्युत विभव', 'विद्युत क्षेत्र की तीव्रता', 'विद्युत फ्लक्स'], a: 2, ex: 'विद्युत क्षेत्र की तीव्रता एक सदिश राशि है क्योंकि इसमें परिमाण और दिशा दोनों होते हैं। अन्य राशियाँ अदिश हैं।' },
+                        { q: 'एक इकाई धनात्मक आवेश को अनंत से विद्युत क्षेत्र में एक बिंदु तक ले जाने में किया गया कार्य कहलाता है:', o: ['विद्युत धारा', 'विद्युत फ्लक्स', 'विद्युत विभव', 'विद्युत द्विध्रुव'], a: 2, ex: 'एक बिंदु पर विद्युत विभव को प्रति इकाई आवेश पर किए गए कार्य के रूप में परिभाषित किया जाता है जो एक धनात्मक परीक्षण आवेश को अनंत से उस बिंदु तक लाने में होता है।' },
+                        { q: 'एक विद्युत द्विध्रुव में होता है:', o: ['दो समान आवेश', 'दो विपरीत और समान आवेश जो एक दूरी से अलग होते हैं', 'एक एकल धनात्मक आवेश', 'एक एकल ऋणात्मक आवेश'], a: 1, ex: 'एक विद्युत द्विध्रुव समान और विपरीत बिंदु आवेशों का एक जोड़ा है जो एक छोटी दूरी से अलग होता है।' },
+                        { q: 'वह गुण जो दो प्रकार के आवेशों में अंतर करता है, कहलाता है:', o: ['आवेश की मात्रा', 'आवेश की ध्रुवीयता', 'आवेश की शक्ति', 'आवेश का क्षेत्र'], a: 1, ex: 'आवेश की ध्रुवीयता वह गुण है जो धनात्मक और ऋणात्मक आवेशों के बीच अंतर करता है।' },
+                    ],
+                    medium: physicsMediumQuestions_hi,
+                    hard: physicsMediumQuestions_hi
+                },
+                or: {
+                    easy: [
+                        { q: 'ବୈଦ୍ୟୁତିକ ଚାର୍ଜର SI ୟୁନିଟ୍ କ’ଣ?', o: ['ଆମ୍ପିଅର୍', 'କୁଲମ୍ବ', 'ଭୋଲ୍ଟ', 'ଓମ୍'], a: 1, ex: 'ବୈଦ୍ୟୁତିକ ଚାର୍ଜର SI ୟୁନିଟ୍ ହେଉଛି କୁଲମ୍ବ (C)। ଆମ୍ପିଅର୍ କରେଣ୍ଟର, ଭୋଲ୍ଟ ପୋଟେନ୍ସିଆଲ୍ ଡିଫରେନ୍ସର, ଏବଂ ଓମ୍ ପ୍ରତିରୋଧର ୟୁନିଟ୍ ଅଟେ।' },
+                        { q: 'ବୈଦ୍ୟୁତିକ ଚାର୍ଜ ସଂରକ୍ଷଣ କରିବା ପାଇଁ ବ୍ୟବହୃତ ଉପକରଣକୁ କ’ଣ କୁହାଯାଏ?', o: ['ପ୍ରତିରୋଧକ', 'ଇଣ୍ଡକ୍ଟର', 'କ୍ୟାପାସିଟର୍', 'ଟ୍ରାନଜିଷ୍ଟର୍'], a: 2, ex: 'କ୍ୟାପାସିଟର୍ ହେଉଛି ଏକ ଉପକରଣ ଯାହା ଏକ ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ରରେ ବୈଦ୍ୟୁତିକ ଶକ୍ତି ସଂରକ୍ଷଣ କରେ। ଏହା ଦୁଇଟି ଟର୍ମିନାଲ୍ ଥିବା ଏକ ପ୍ୟାସିଭ୍ ଇଲେକ୍ଟ୍ରୋନିକ୍ ଉପାଦାନ।' },
+                        { q: 'କୁଲମ୍ବଙ୍କ ନିୟମ କେଉଁ ନିୟମ ସହିତ ସମାନ?', o: ['ଓମ୍‌ଙ୍କ ନିୟମ', 'ନ୍ୟୁଟନ୍‌ଙ୍କ ମାଧ୍ୟାକର୍ଷଣ ନିୟମ', 'ଫାରାଡେଙ୍କ ନିୟମ', 'କିର୍ଚୋଫ୍‌ଙ୍କ ନିୟମ'], a: 1, ex: 'କୁଲମ୍ବଙ୍କ ନିୟମ, ଯାହା ଚାର୍ଜ ମଧ୍ୟରେ ଇଲେକ୍ଟ୍ରୋଷ୍ଟାଟିକ୍ ବଳ ବର୍ଣ୍ଣନା କରେ, ତାହା ନ୍ୟୁଟନ୍‌ଙ୍କ ସାର୍ବଜନୀନ ମାଧ୍ୟାକର୍ଷଣ ନିୟମ ସହିତ ଗାଣିତିକ ଭାବରେ ସମାନ, ଯାହା ବସ୍ତୁତ୍ୱ ମଧ୍ୟରେ ମାଧ୍ୟାକର୍ଷଣ ବଳ ବର୍ଣ୍ଣନା କରେ। ଉଭୟ ବିପରୀତ-ବର୍ଗ ନିୟମ ଅଟନ୍ତି।' },
+                        { q: 'ଏକ ଚାର୍ଜ ଚାରିପାଖର ସ୍ଥାନ ଯେଉଁଠାରେ ଏହାର ପ୍ରଭାବ ଅନୁଭବ କରାଯାଇପାରେ, ତାହାକୁ କ’ଣ କୁହାଯାଏ?', o: ['ବୈଦ୍ୟୁତିକ ଫ୍ଲକ୍ସ', 'ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର', 'ବୈଦ୍ୟୁତିକ ପୋଟେନ୍ସିଆଲ୍', 'ବୈଦ୍ୟୁତିକ କରେଣ୍ଟ'], a: 1, ex: 'ଏକ ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର ହେଉଛି ଏକ ବୈଦ୍ୟୁତିକ ଚାର୍ଜ ଚାରିପାଖର ଅଞ୍ଚଳ ଯେଉଁଥିରେ ଅନ୍ୟ ଚାର୍ଜ ଉପରେ ଏକ ଇଲେକ୍ଟ୍ରୋଷ୍ଟାଟିକ୍ ବଳ ପ୍ରୟୋଗ କରାଯାଏ।' },
+                        { q: 'ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଏକ ଭେକ୍ଟର୍ ରାଶି?', o: ['ବୈଦ୍ୟୁତିକ ଚାର୍ଜ', 'ବୈଦ୍ୟୁତିକ ପୋଟେନ୍ସିଆଲ୍', 'ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର ତୀବ୍ରତା', 'ବୈଦ୍ୟୁତିକ ଫ୍ଲକ୍ସ'], a: 2, ex: 'ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ର ତୀବ୍ରତା ଏକ ଭେକ୍ଟର୍ ରାଶି କାରଣ ଏହାର ପରିମାଣ ଏବଂ ଦିଗ ଉଭୟ ଅଛି। ଅନ୍ୟ ରାଶିଗୁଡିକ ସ୍କାଲାର୍ ଅଟନ୍ତି।' },
+                        { q: 'ଏକ ୟୁନିଟ୍ ପଜିଟିଭ୍ ଚାର୍ଜକୁ ଅସୀମରୁ ଏକ ବୈଦ୍ୟୁତିକ କ୍ଷେତ୍ରରେ ଏକ ବିନ୍ଦୁକୁ ଆଣିବାରେ କରାଯାଇଥିବା କାର୍ଯ୍ୟକୁ କ’ଣ କୁହାଯାଏ?', o: ['ବୈଦ୍ୟୁତିକ କରେଣ୍ଟ', 'ବୈଦ୍ୟୁତିକ ଫ୍ଲକ୍ସ', 'ବୈଦ୍ୟୁତିକ ପୋଟେନ୍ସିଆଲ୍', 'ବୈଦ୍ୟୁତିକ ଡାଇପୋଲ୍'], a: 2, ex: 'ଏକ ବିନ୍ଦୁରେ ବୈଦ୍ୟୁତିକ ପୋଟେନ୍ସିଆଲ୍ ହେଉଛି ପ୍ରତି ୟୁନିଟ୍ ଚାର୍ଜ ପାଇଁ କରାଯାଇଥିବା କାର୍ଯ୍ୟ ଯାହା ଏକ ପଜିଟିଭ୍ ଟେଷ୍ଟ ଚାର୍ଜକୁ ଅସୀମରୁ ସେହି ବିନ୍ଦୁକୁ ଆଣିବାରେ ହୋଇଥାଏ।' },
+                        { q: 'ଏକ ବୈଦ୍ୟୁତିକ ଡାଇପୋଲ୍‌ରେ କ’ଣ ଥାଏ?', o: ['ଦୁଇଟି ସମାନ ଚାର୍ଜ', 'ଦୁଇଟି ବିପରୀତ ଏବଂ ସମାନ ଚାର୍ଜ ଯାହା ଏକ ଦୂରତାରେ ଅଲଗା ହୋଇଥାଏ', 'ଏକ ଏକକ ପଜିଟିଭ୍ ଚାର୍ଜ', 'ଏକ ଏକକ ନେଗେଟିଭ୍ ଚାର୍ଜ'], a: 1, ex: 'ଏକ ବୈଦ୍ୟୁତିକ ଡାଇପୋଲ୍ ହେଉଛି ସମାନ ଏବଂ ବିପରୀତ ପଏଣ୍ଟ ଚାର୍ଜର ଏକ ଯୋଡି ଯାହା ଏକ ଛୋଟ ଦୂରତାରେ ଅଲଗା ହୋଇଥାଏ।' },
+                        { q: 'ଯେଉଁ ଗୁଣ ଦୁଇ ପ୍ରକାରର ଚାର୍ଜ ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ କରେ, ତାହାକୁ କ’ଣ କୁହାଯାଏ?', o: ['ଚାର୍ଜର ପରିମାଣ', 'ଚାର୍ଜର ପୋଲାରିଟି', 'ଚାର୍ଜର ଶକ୍ତି', 'ଚାର୍ଜର କ୍ଷେତ୍ର'], a: 1, ex: 'ଚାର୍ଜର ପୋଲାରିଟି ହେଉଛି ସେହି ଗୁଣ ଯାହା ପଜିଟିଭ୍ ଏବଂ ନେଗେଟିଭ୍ ଚାର୍ଜ ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ କରେ।' },
+                    ],
+                    medium: physicsMediumQuestions_or,
+                    hard: physicsMediumQuestions_or
+                }
+            },
+            chemistry: {
+                en: {
+                    easy: [
+                        { q: 'The process of coating zinc on iron is known as:', o: ['Electroplating', 'Galvanization', 'Corrosion', 'Electrolysis'], a: 1, ex: 'Galvanization is the process of applying a protective zinc coating to steel or iron to prevent rusting. Electroplating is a more general term.' },
+                        { q: 'In an electrochemical cell, oxidation occurs at the:', o: ['Anode', 'Cathode', 'Salt bridge', 'Electrolyte'], a: 0, ex: 'Oxidation (loss of electrons) always occurs at the anode, which is the negative electrode in a galvanic (voltaic) cell.' },
+                        { q: 'Which of the following is a strong electrolyte?', o: ['Acetic acid (CH3COOH)', 'Water (H2O)', 'Sodium chloride (NaCl)', 'Ammonia (NH3)'], a: 2, ex: 'Sodium chloride (NaCl) is a strong electrolyte because it completely dissociates into its ions (Na+ and Cl-) when dissolved in water.' },
+                        { q: "Faraday's laws of electrolysis are related to:", o: ['Atomic number of the cation', 'Speed of the cation', 'Equivalent weight of the electrolyte', 'Atomic number of the anion'], a: 2, ex: "Faraday's first law states that the mass of a substance deposited is proportional to the quantity of charge passed, and the second law relates it to the equivalent weight of the substance." },
+                        { q: 'A device that converts chemical energy into electrical energy is called a:', o: ['Motor', 'Electrolytic cell', 'Generator', 'Galvanic cell'], a: 3, ex: 'A Galvanic cell (or Voltaic cell) is an electrochemical cell that derives electrical energy from spontaneous redox reactions taking place within the cell.' },
+                        { q: 'The SI unit of conductivity is:', o: ['Ohm', 'Mho', 'Siemens per meter (S/m)', 'Ohm-meter'], a: 2, ex: 'Conductivity is the reciprocal of resistivity. Its SI unit is Siemens per meter (S/m).' },
+                        { q: 'Rusting of iron is an example of:', o: ['Reduction', 'Hydrogenation', 'Corrosion', 'Combustion'], a: 2, ex: 'Rusting is an electrochemical process that involves the oxidation of iron in the presence of oxygen and water, which is a form of corrosion.' },
+                        { q: 'The function of a salt bridge is to:', o: ['Increase the voltage', 'Allow passage of electrons', 'Maintain electrical neutrality', 'Stop the reaction'], a: 2, ex: 'A salt bridge allows the migration of ions between the two half-cells to maintain charge balance and complete the electrical circuit, preventing the build-up of charge.' },
+                    ],
+                    medium: chemistryMediumQuestions_en,
+                    hard: chemistryMediumQuestions_en
+                },
+                hi: {
+                    easy: [
+                        { q: 'लोहे पर जस्ते की परत चढ़ाने की प्रक्रिया को कहते हैं:', o: ['विद्युतलेपन', 'गैल्वनीकरण', 'संक्षारण', 'विद्युत अपघटन'], a: 1, ex: 'गैल्वनीकरण, जंग को रोकने के लिए स्टील या लोहे पर एक सुरक्षात्मक जस्ता कोटिंग लगाने की प्रक्रिया है। विद्युतलेपन एक अधिक सामान्य शब्द है।' },
+                        { q: 'एक विद्युत रासायनिक सेल में, ऑक्सीकरण होता है:', o: ['एनोड पर', 'कैथोड पर', 'लवण सेतु में', 'विद्युत अपघट्य में'], a: 0, ex: 'ऑक्सीकरण (इलेक्ट्रॉनों की हानि) हमेशा एनोड पर होता है, जो एक गैल्वेनिक (वोल्टेइक) सेल में ऋणात्मक इलेक्ट्रोड होता है।' },
+                        { q: 'निम्नलिखित में से कौन एक प्रबल विद्युत अपघट्य है?', o: ['एसिटिक एसिड (CH3COOH)', 'पानी (H2O)', 'सोडियम क्लोराइड (NaCl)', 'अमोनिया (NH3)'], a: 2, ex: 'सोडियम क्लोराइड (NaCl) एक प्रबल विद्युत अपघट्य है क्योंकि यह पानी में घुलने पर पूरी तरह से अपने आयनों (Na+ और Cl-) में वियोजित हो जाता है।' },
+                        { q: 'फैराडे के विद्युत अपघटन के नियम संबंधित हैं:', o: ['धनायन की परमाणु संख्या से', 'धनायन की गति से', 'विद्युत अपघट्य के तुल्यांकी भार से', 'ऋणायन की परमाणु संख्या से'], a: 2, ex: 'फैराडे का पहला नियम कहता है कि जमा हुए पदार्थ का द्रव्यमान प्रवाहित आवेश की मात्रा के समानुपाती होता है, और दूसरा नियम इसे पदार्थ के तुल्यांकी भार से संबंधित करता है।' },
+                        { q: 'एक उपकरण जो रासायनिक ऊर्जा को विद्युत ऊर्जा में परिवर्तित करता है, कहलाता है:', o: ['मोटर', 'विद्युत अपघटनी सेल', 'जनरेटर', 'गैल्वेनिक सेल'], a: 3, ex: 'एक गैल्वेनिक सेल (या वोल्टेइक सेल) एक विद्युत रासायनिक सेल है जो सेल के भीतर होने वाली स्वतः रेडॉक्स अभिक्रियाओं से विद्युत ऊर्जा प्राप्त करता है।' },
+                        { q: 'चालकता का SI मात्रक है:', o: ['ओम', 'म्हो', 'सीमेन्स प्रति मीटर (S/m)', 'ओम-मीटर'], a: 2, ex: 'चालकता प्रतिरोधकता का व्युत्क्रम है। इसका SI मात्रक सीमेन्स प्रति मीटर (S/m) है।' },
+                        { q: 'लोहे में जंग लगना किसका उदाहरण है:', o: ['अपचयन', 'हाइड्रोजनीकरण', 'संक्षारण', 'दहन'], a: 2, ex: 'जंग लगना एक विद्युत रासायनिक प्रक्रिया है जिसमें ऑक्सीजन और पानी की उपस्थिति में लोहे का ऑक्सीकरण शामिल है, जो संक्षारण का एक रूप है।' },
+                        { q: 'लवण सेतु का कार्य है:', o: ['वोल्टेज बढ़ाना', 'इलेक्ट्रॉनों का मार्ग प्रशस्त करना', 'विद्युत उदासीनता बनाए रखना', 'अभिक्रिया को रोकना'], a: 2, ex: 'एक लवण सेतु आवेश संतुलन बनाए रखने और विद्युत परिपथ को पूरा करने के लिए दो अर्ध-सेलों के बीच आयनों के प्रवासन की अनुमति देता है, जिससे आवेश का निर्माण रुकता है।' },
+                    ],
+                    medium: chemistryMediumQuestions_hi,
+                    hard: chemistryMediumQuestions_hi
+                },
+                or: {
+                    easy: [
+                        { q: 'ଲୁହା ଉପରେ ଜିଙ୍କର ଆବରଣ ଦେବା ପ୍ରକ୍ରିୟାକୁ କ’ଣ କୁହାଯାଏ?', o: ['ଇଲେକ୍ଟ୍ରୋପ୍ଲେଟିଂ', 'ଗାଲଭାନାଇଜେସନ୍', 'କ୍ଷୟ', 'ଇଲେକ୍ଟ୍ରୋଲାଇସିସ୍'], a: 1, ex: 'ଗାଲଭାନାଇଜେସନ୍ ହେଉଛି କଳଙ୍କି ଲାଗିବାରୁ ରୋକିବା ପାଇଁ ଷ୍ଟିଲ୍ କିମ୍ବା ଲୁହା ଉପରେ ଏକ ସୁରକ୍ଷାକାରୀ ଜିଙ୍କ୍ ଆବରଣ ପ୍ରୟୋଗ କରିବାର ପ୍ରକ୍ରିୟା। ଇଲେକ୍ଟ୍ରୋପ୍ଲେଟିଂ ଏକ ସାଧାରଣ ଶବ୍ଦ।' },
+                        { q: 'ଏକ ଇଲେକ୍ଟ୍ରୋକେମିକାଲ୍ ସେଲ୍‌ରେ, ଅକ୍ସିଡେସନ୍ କେଉଁଠାରେ ହୁଏ?', o: ['ଆନୋଡ୍‌ରେ', 'କ୍ୟାଥୋଡ୍‌ରେ', 'ଲୁଣ ସେତୁରେ', 'ଇଲେକ୍ଟ୍ରୋଲାଇଟ୍‌ରେ'], a: 0, ex: 'ଅକ୍ସିଡେସନ୍ (ଇଲେକ୍ଟ୍ରନ୍ ହରାଇବା) ସର୍ବଦା ଆନୋଡ୍‌ରେ ହୁଏ, ଯାହା ଏକ ଗାଲଭାନିକ୍ (ଭୋଲ୍ଟେକ୍) ସେଲ୍‌ରେ ନେଗେଟିଭ୍ ଇଲେକ୍ଟ୍ରୋଡ୍ ଅଟେ।' },
+                        { q: 'ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଏକ ଶକ୍ତିଶାଳୀ ଇଲେକ୍ଟ୍ରୋଲାଇଟ୍?', o: ['ଏସିଟିକ୍ ଏସିଡ୍ (CH3COOH)', 'ଜଳ (H2O)', 'ସୋଡିୟମ୍ କ୍ଲୋରାଇଡ୍ (NaCl)', 'ଆମୋନିଆ (NH3)'], a: 2, ex: 'ସୋଡିୟମ୍ କ୍ଲୋରାଇଡ୍ (NaCl) ଏକ ଶକ୍ତିଶାଳୀ ଇଲେକ୍ଟ୍ରୋଲାଇଟ୍ କାରଣ ଏହା ଜଳରେ ଦ୍ରବୀଭୂତ ହେଲେ ସମ୍ପୂର୍ଣ୍ଣ ଭାବରେ ଏହାର ଆୟନ (Na+ ଏବଂ Cl-) ରେ ବିଯୋଜିତ ହୁଏ।' },
+                        { q: 'ଫାରାଡେଙ୍କ ଇଲେକ୍ଟ୍ରୋଲାଇସିସ୍ ନିୟମଗୁଡିକ କାହା ସହିତ ସମ୍ବନ୍ଧିତ?', o: ['କ୍ୟାଟାୟନର ପରମାଣୁ ସଂଖ୍ୟା', 'କ୍ୟାଟାୟନର ଗତି', 'ଇଲେକ୍ଟ୍ରୋଲାଇଟର ସମତୁଲ୍ୟ ଓଜନ', 'ଆନାୟନର ପରମାଣୁ ସଂଖ୍ୟା'], a: 2, ex: 'ଫାରାଡେଙ୍କ ପ୍ରଥମ ନିୟମ କହେ ଯେ ଜମା ହୋଇଥିବା ପଦାର୍ଥର ବସ୍ତୁତ୍ୱ ପ୍ରବାହିତ ଚାର୍ଜର ପରିମାଣ ସହିତ ସମାନୁପାତିକ, ଏବଂ ଦ୍ୱିତୀୟ ନିୟମ ଏହାକୁ ପଦାର୍ଥର ସମତୁଲ୍ୟ ଓଜନ ସହିତ ସମ୍ବନ୍ଧିତ କରେ।' },
+                        { q: 'ଏକ ଉପକରଣ ଯାହା ରାସାୟନିକ ଶକ୍ତିକୁ ବୈଦ୍ୟୁତିକ ଶକ୍ତିରେ ପରିଣତ କରେ, ତାହାକୁ କ’ଣ କୁହାଯାଏ?', o: ['ମୋଟର', 'ଇଲେକ୍ଟ୍ରୋଲାଇଟିକ୍ ସେଲ୍', 'ଜେନେରେଟର୍', 'ଗାଲଭାନିକ୍ ସେଲ୍'], a: 3, ex: 'ଏକ ଗାଲଭାନିକ୍ ସେଲ୍ (କିମ୍ବା ଭୋଲ୍ଟେକ୍ ସେଲ୍) ହେଉଛି ଏକ ଇଲେକ୍ଟ୍ରୋକେମିକାଲ୍ ସେଲ୍ ଯାହା ସେଲ୍ ଭିତରେ ହେଉଥିବା ସ୍ୱତଃପ୍ରବୃତ୍ତ ରେଡକ୍ସ ପ୍ରତିକ୍ରିୟାରୁ ବୈଦ୍ୟୁତିକ ଶକ୍ତି ପାଇଥାଏ।' },
+                        { q: 'କଣ୍ଡକ୍ଟିଭିଟିର SI ୟୁନିଟ୍ କ’ଣ?', o: ['ଓମ୍', 'ମ୍ହୋ', 'ସିମେନ୍ସ ପ୍ରତି ମିଟର (S/m)', 'ଓମ୍-ମିଟର'], a: 2, ex: 'କଣ୍ଡକ୍ଟିଭିଟି ହେଉଛି ରେଜିଷ୍ଟିଭିଟିର ବିପରୀତ। ଏହାର SI ୟୁନିଟ୍ ହେଉଛି ସିମେନ୍ସ ପ୍ରତି ମିଟର (S/m)।' },
+                        { q: 'ଲୁହାରେ କଳଙ୍କି ଲାଗିବା କାହାର ଉଦାହରଣ?', o: ['ରିଡକ୍ସନ୍', 'ହାଇଡ୍ରୋଜେନେସନ୍', 'କ୍ଷୟ', 'ଦହନ'], a: 2, ex: 'କଳଙ୍କି ଲାଗିବା ଏକ ଇଲେକ୍ଟ୍ରୋକେମିକାଲ୍ ପ୍ରକ୍ରିୟା ଯେଉଁଥିରେ ଅମ୍ଳଜାନ ଏବଂ ଜଳର ଉପସ୍ଥିତିରେ ଲୁହାର ଅକ୍ସିଡେସନ୍ ହୋଇଥାଏ, ଯାହା କ୍ଷୟର ଏକ ରୂପ ଅଟେ।' },
+                        { q: 'ଏକ ଲୁଣ ସେତୁର କାର୍ଯ୍ୟ କ’ଣ?', o: ['ଭୋଲ୍ଟେଜ୍ ବଢାଇବା', 'ଇଲେକ୍ଟ୍ରନ୍‌ମାନଙ୍କୁ ଯିବାକୁ ଦେବା', 'ବୈଦ୍ୟୁତିକ ନିରପେକ୍ଷତା ବଜାୟ ରଖିବା', 'ପ୍ରତିକ୍ରିୟା ବନ୍ଦ କରିବା'], a: 2, ex: 'ଏକ ଲୁଣ ସେତୁ ଦୁଇଟି ଅର୍ଦ୍ଧ-ସେଲ୍ ମଧ୍ୟରେ ଆୟନମାନଙ୍କର ଗତିକୁ ଅନୁମତି ଦେଇ ଚାର୍ଜ ସନ୍ତୁଳନ ବଜାୟ ରଖେ ଏବଂ ବୈଦ୍ୟୁତିକ ସର୍କିଟ୍ ସମ୍ପୂର୍ଣ୍ଣ କରେ, ଯାହା ଦ୍ୱାରା ଚାର୍ଜ ଜମା ହେବା ବନ୍ଦ ହୁଏ।' }
+                    ],
+                    medium: chemistryMediumQuestions_or,
+                    hard: chemistryMediumQuestions_or
+                }
+            }
+        };
+
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            updateUIText();
+            languageScreen.classList.add('hidden');
+            mainMenuScreen.classList.remove('hidden');
+        }
+
+        function updateUIText() {
+            const strings = uiStrings[currentLanguage];
+            document.getElementById('main-menu-title').innerText = strings.mainMenuTitle;
+            document.getElementById('main-menu-subtitle').innerText = strings.mainMenuSubtitle;
+            document.getElementById('domain-title').innerText = strings.domainTitle;
+            document.getElementById('physics-btn').innerText = strings.physicsBtn;
+            document.getElementById('chemistry-btn').innerText = strings.chemistryBtn;
+            document.getElementById('difficulty-title').innerText = strings.difficultyTitle;
+            document.getElementById('easy-btn').innerText = strings.easyBtn;
+            document.getElementById('medium-btn').innerText = strings.mediumBtn;
+            document.getElementById('hard-btn').innerText = strings.hardBtn;
+            startQuizBtn.innerText = strings.startQuizBtn;
+            document.getElementById('score-title').innerText = strings.scoreTitle;
+            document.getElementById('final-score-text').innerText = strings.finalScoreText;
+            document.getElementById('restart-btn').innerText = strings.restartBtn;
+            document.getElementById('score-counter').innerText = ${strings.scoreCounter} 0;
+        }
+
+        function selectDomain(domain) {
+            selectedDomain = domain;
+            document.getElementById('physics-btn').classList.toggle('bg-blue-500', domain === 'physics');
+            document.getElementById('physics-btn').classList.toggle('btn-secondary', domain !== 'physics');
+            document.getElementById('chemistry-btn').classList.toggle('bg-blue-500', domain === 'chemistry');
+            document.getElementById('chemistry-btn').classList.toggle('btn-secondary', domain !== 'chemistry');
+            checkSelections();
+        }
+
+        function selectDifficulty(difficulty) {
+            selectedDifficulty = difficulty;
+            document.getElementById('easy-btn').classList.toggle('bg-blue-500', difficulty === 'easy');
+            document.getElementById('easy-btn').classList.toggle('btn-secondary', difficulty !== 'easy');
+            document.getElementById('medium-btn').classList.toggle('bg-blue-500', difficulty === 'medium');
+            document.getElementById('medium-btn').classList.toggle('btn-secondary', difficulty !== 'medium');
+            document.getElementById('hard-btn').classList.toggle('bg-blue-500', difficulty === 'hard');
+            document.getElementById('hard-btn').classList.toggle('btn-secondary', difficulty !== 'hard');
+            checkSelections();
+        }
+        
+        function checkSelections() {
+            if (selectedDomain && selectedDifficulty) {
+                startQuizBtn.disabled = false;
+                startQuizBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            // Simplified logic to get questions from the new structure
+            const questionSet = questionBank[selectedDomain][currentLanguage][selectedDifficulty];
+            questions = shuffleArray(questionSet).slice(0, 8);
+            
+            mainMenuScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                endQuiz();
+                return;
+            }
+
+            const questionData = questions[currentQuestionIndex];
+            const strings = uiStrings[currentLanguage];
+
+            document.getElementById('question-counter').innerText = ${strings.questionCounter} ${currentQuestionIndex + 1}/${questions.length};
+            document.getElementById('score-counter').innerText = ${strings.scoreCounter} ${score};
+            document.getElementById('progress-bar').style.width = ${((currentQuestionIndex + 1) / questions.length) * 100}%;
+            document.getElementById('question-text').innerText = questionData.q;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            questionData.o.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option text-left';
+                optionElement.innerText = option;
+                optionElement.onclick = () => checkAnswer(index, optionElement);
+                optionsContainer.appendChild(optionElement);
+            });
+        }
+        
+        function checkAnswer(selectedIndex, selectedElement) {
+            const questionData = questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === questionData.a;
+            
+            // Disable all options after one is clicked
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+
+
+            if (isCorrect) {
+                selectedElement.classList.add('correct');
+                score++;
+                showCrackedEffect();
+                showFeedback(true);
+            } else {
+                selectedElement.classList.add('wrong');
+                options[questionData.a].classList.add('correct');
+                showFeedback(false);
+            }
+        }
+        
+        function showFeedback(isCorrect) {
+            const questionData = questions[currentQuestionIndex];
+            const strings = uiStrings[currentLanguage];
+
+            document.getElementById('feedback-title').innerText = isCorrect ? strings.correctTitle : strings.wrongTitle;
+            
+            if (!isCorrect) {
+                document.getElementById('feedback-explanation').innerHTML = `
+                    <p class="font-bold">${strings.explanationHeader}</p>
+                    <p>${questionData.ex}</p>`;
+                document.getElementById('feedback-explanation').classList.remove('hidden');
+            } else {
+                 document.getElementById('feedback-explanation').innerHTML = ''; // Clear explanation on correct answer
+                 document.getElementById('feedback-explanation').classList.add('hidden');
+            }
+
+            const nextBtn = document.getElementById('next-question-btn');
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.innerText = strings.finishQuizBtn;
+            } else {
+                nextBtn.innerText = strings.nextQuestionBtn;
+            }
+            
+            setTimeout(() => {
+                feedbackModal.classList.add('show');
+            }, 1000); // Wait a bit to show feedback
+        }
+
+        function nextQuestion() {
+            feedbackModal.classList.remove('show');
+            currentQuestionIndex++;
+            displayQuestion();
+        }
+        
+        function endQuiz() {
+            quizScreen.classList.add('hidden');
+            scoreScreen.classList.remove('hidden');
+            document.getElementById('final-score').innerText = ${score} / ${questions.length};
+        }
+        
+        function restartQuiz() {
+            scoreScreen.classList.add('hidden');
+            mainMenuScreen.classList.remove('hidden');
+            // Reset selections
+            selectedDomain = null;
+            selectedDifficulty = null;
+            document.querySelectorAll('#main-menu-screen button').forEach(btn => {
+                btn.classList.remove('bg-blue-500');
+                if(!btn.classList.contains('btn-primary')) {
+                    btn.classList.add('btn-secondary');
+                }
+            });
+            startQuizBtn.disabled = true;
+            startQuizBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        function showCrackedEffect() {
+            crackedEffect.classList.remove('hidden');
+            setTimeout(() => {
+                crackedEffect.classList.add('hidden');
+            }, 1500); // Duration of the animation
+        }
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize with default language text until user selects
+        updateUIText();
+
+    </script>
+</body>
+</html>
